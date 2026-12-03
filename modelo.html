@@ -1092,6 +1092,52 @@ body.g-travado{overflow:hidden}
   .g-tab tbody tr{display:block;border-bottom:2px solid var(--bd);padding:.5rem 0}.g-tab td{display:block;border:0;padding:.1rem 0}.g-tab td.g-num{text-align:left}
   .g-pop{position:fixed;left:.5rem!important;right:.5rem!important;top:auto;bottom:5rem;min-width:0}
 }
+/* custo do mandato na página do vereador (prefixo cu-) */
+.cu-h{margin:1.6rem 0 .2rem;font-size:1.35rem}
+.cu-n{margin:0 0 .2rem}
+.cu-cargos{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.9rem;margin-top:.8rem}
+.cu-cargo{background:var(--surface);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--sh);padding:.9rem .8rem 1rem;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem}
+.cu-ic{width:44px;height:44px;color:var(--accent)}
+.cu-ic svg,.cu-q svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cu-nm{font-weight:800;font-size:.95rem;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.cu-pessoas{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:26px;margin:.1rem 0}
+.cu-pessoas svg{width:22px;height:22px;fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cu-qt{font-size:.82rem;color:var(--muted);font-weight:700}
+.cu-vl{font-family:var(--display);font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+.cu-un{font-size:.8rem;color:var(--muted)}
+.cu-fatia{position:absolute;left:0;bottom:0;height:6px;background:var(--p2)}
+.cu-total{display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:space-between;align-items:baseline;margin-top:.8rem;padding:.55rem .8rem;background:var(--soft);border:2px solid var(--bd)}
+.cu-total b{font-family:var(--display);font-size:1.5rem}
+.cu-anosb{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 .9rem}
+.cu-ano{font:inherit;font-weight:700;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--bd);padding:.3rem .8rem;min-width:4rem}
+.cu-ano small{display:block;font-weight:400;font-size:.72rem;line-height:1.1}
+.cu-ano[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.cu-quad{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.8rem}
+.cu-q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;background:var(--surface);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--sh);padding:.85rem .5rem .8rem;position:relative}
+.cu-q:focus-visible,.cu-ano:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.cu-q svg{width:38px;height:38px}
+.cu-qnm{font-size:.85rem;font-weight:800;line-height:1.2;min-height:2.1em;display:flex;align-items:center}
+.cu-qvl{font-family:var(--display);font-size:1.55rem;line-height:1;font-variant-numeric:tabular-nums}
+.cu-qpc{font-size:.78rem;color:var(--muted);min-height:1.2em}
+.cu-fat{position:absolute;left:0;bottom:0;height:5px;background:var(--p2)}
+.cu-q[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none;transform:translate(3px,3px)}
+.cu-q[aria-pressed="true"] .cu-qpc{color:inherit}
+.cu-q[aria-pressed="true"] .cu-fat{background:var(--accent-ink)}
+.cu-graf{margin-top:1.4rem;background:var(--surface);border:2px solid var(--bd);box-shadow:4px 4px 0 var(--sh);padding:1rem}
+.cu-graf h3{margin:0 0 .1rem;font-size:1.35rem}
+.cu-cols{display:flex;align-items:flex-end;gap:10px;height:230px;border-bottom:2px solid var(--bd);padding-top:1.6rem;margin-top:.6rem}
+.cu-col{flex:1 1 0;max-width:7rem;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.cu-b{border:2px solid var(--bd);border-bottom:0;background:var(--accent);min-height:3px}
+.cu-rv{position:absolute;left:-6px;right:-6px;text-align:center;font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cu-col.sel .cu-b{background:var(--p2)}
+.cu-rots{display:flex;gap:10px}
+.cu-rots span{flex:1 1 0;max-width:7rem;text-align:center;font-size:.78rem;font-weight:700;color:var(--muted);padding-top:.25rem}
+.cu-rots span.sel{color:var(--ink)}
+.cu-leg{display:flex;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:.6rem}
+.cu-leg i{display:inline-block;width:12px;height:12px;border:2px solid var(--bd);vertical-align:-1px;margin-right:.3rem}
+.cu-leg i.a{background:var(--accent)}.cu-leg i.b{background:var(--p2)}
+@media (max-width:640px){.cu-quad{grid-template-columns:repeat(2,1fr)}.cu-cols,.cu-rots{gap:5px}.cu-rv{font-size:.68rem}}
+@media (prefers-reduced-motion:no-preference){.cu-q{transition:transform .08s,box-shadow .08s}}
 </style>
 </head>
 <body>
@@ -2471,7 +2517,7 @@ function mandatosTxt(v){
 }
 function viewPerfil(id){
   const v = V[id];
-  FPV.n = '10'; FPV.aut = 'todas'; FPV.area = ''; FPV.res = 'todos'; FPV.tv = 'todas'; Object.assign(FEV, {anos:[], forn:'', org:'', n:'10', ord:'valor'});
+  FPV.n = '10'; FPV.aut = 'todas'; FPV.area = ''; FPV.res = 'todos'; FPV.tv = 'todas'; Object.assign(FEV, {anos:[], forn:'', org:'', n:'10', ord:'valor'}); FCU.ano = null; FCU.m = 'equipe';
   if (!v) { app.innerHTML = `<a class="back" href="#vereadores">‹ Parlamentares</a><div class="empty">Não há dados deste mandato ${PERIODO_TXT}.</div>`; return; }
   const minhas = VT.filter(x => NOM[x.id] && NOM[x.id][id]);
   const ehDiv = x => { const c = contagem(NOM[x.id]); const meu = NOM[x.id][id]; return (meu==='S'||meu==='N') && c.S !== c.N && ((meu==='S') !== (c.S > c.N)); };
@@ -2557,6 +2603,7 @@ function viewPerfil(id){
   document.getElementById('vabrir').addEventListener('click', () => abrirVotos(null));
   const bAut = document.getElementById('vabrirAut'); if (bAut) bAut.addEventListener('click', () => abrirVotos('minha'));
   ligaEmendasV(v);
+  ligaCusto(v);
   const pv = document.getElementById('pver'); if (pv) pv.addEventListener('click', () => { Object.assign(FPJ, {anos:[], area:'', tipo:'todos', st:'todos', tv:'todas', autor:'v:' + id, q:'', aba:'lista', tema:false}); });
 }
 
@@ -2572,33 +2619,96 @@ function statSalario(v){
   if (!d || !d.s) return '';
   return `<div class="stat stat-total"><h3>Salário do vereador</h3><div class="big">${brl(d.s)}</div><div class="note">por mês, valor bruto (antes dos descontos). Folha de ${mesAno(DESP.folha)}</div></div>`;
 }
+const FCU = {ano:null, m:'equipe'};
+const cuSvg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const CU_PESSOA = cuSvg('<circle cx="12" cy="7.5" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0z"/>');
+const CU_CARGO = {
+  chefe: cuSvg('<circle cx="12" cy="9" r="3.2"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M12 12.2l-1.2 3.3 1.2 2 1.2-2z"/><path d="M12 2.2l.8 1.5 1.6.2-1.2 1.1.3 1.6-1.5-.8-1.5.8.3-1.6-1.2-1.1 1.6-.2z" stroke-width="1.2"/>'),
+  politico: cuSvg('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'),
+  gabinete: cuSvg('<rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>'),
+  politicas: cuSvg('<path d="M3 9.5l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/>'),
+  outro: cuSvg('<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>')
+};
+const CU_ICO = {
+  equipe: cuSvg('<circle cx="12" cy="7" r="3"/><circle cx="5" cy="14" r="2.5"/><circle cx="19" cy="14" r="2.5"/><path d="M8 21a4 4 0 0 1 8 0M1.5 21a3.5 3.5 0 0 1 6 0M16.5 21a3.5 3.5 0 0 1 6 0"/>'),
+  comb: cuSvg('<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M3 21h12M6.5 8h5M14 10h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 0 3 0V9.5L18.5 7"/>'),
+  mat: cuSvg('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>'),
+  rep: cuSvg('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/>'),
+  cor: cuSvg('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6.5l9 7 9-7"/>')
+};
+const cuIconeCargo = n => { n = norm(n); return n.includes('chefe') ? CU_CARGO.chefe : n.includes('politicas') ? CU_CARGO.politicas : n.includes('politico') ? CU_CARGO.politico : n.includes('gabinete') ? CU_CARGO.gabinete : CU_CARGO.outro; };
+const cuOrdemCargo = c => { c = norm(c); return c.includes('chefe') ? 0 : c.includes('politico') ? 1 : c.endsWith('gabinete') ? 2 : 3; };
+function cuMetricas(d, anoU, mesU){
+  const parc = x => x[2] < (x[0] === anoU ? mesU : 12) ? `${x[2]} ${x[2] === 1 ? 'mês' : 'meses'} no ano` : '';
+  return [
+    {k:'equipe', nome:'Equipe do gabinete', ic:CU_ICO.equipe, arr:d.g, val:x => x[1], reais:true, fmt:x => brl(x[1]), sub:parc},
+    {k:'comb', nome:'Combustível', ic:CU_ICO.comb, arr:d.c, val:x => x[1], reais:true, fmt:x => brl(x[1]), sub:x => num(x[2]) + ' litros'},
+    {k:'mat', nome:'Material de escritório', ic:CU_ICO.mat, arr:d.m, val:x => x[1] > 0 ? x[1] : x[2], reais:'mat', fmt:x => x[1] > 0 ? brl(x[1]) : num(x[2]) + ' itens', sub:x => x[1] > 0 ? num(x[2]) + ' itens' : 'sem valor no Portal'},
+    {k:'rep', nome:'Cópias e impressões', ic:CU_ICO.rep, arr:d.r, val:x => x[1], reais:false, fmt:x => num(x[1]), sub:() => 'quantidade'},
+    {k:'cor', nome:'Cartas postadas', ic:CU_ICO.cor, arr:d.k, val:x => x[1], reais:false, fmt:x => num(x[1]), sub:() => 'quantidade'}
+  ];
+}
 function secCusto(v){
   const d = despDe(v);
   if (!d) return '';
   const eq = equipeMes(d), pess = equipePessoas(d), ult = DESP.ate;
-  const anoU = +ult.slice(0, 4);
-  const custo = (d.s || 0) + eq;
-  const anos = [...new Set(['g','c','m','r','k'].flatMap(k => (d[k] || []).map(x => x[0])))].sort((a, b) => b - a);
-  const cel = (arr, a, fmt) => { const x = (arr || []).find(y => y[0] === a); return x ? fmt(x) : '<span class="note">—</span>'; };
-  const parcial = a => a === anoU && +ult.slice(5, 7) < 12 ? ` <span class="note">até ${mesAno(ult)}</span>` : '';
-  const linhas = anos.map(a => `<tr><th scope="row">${a}${parcial(a)}</th>
-      <td>${cel(d.g, a, x => brl(x[1]) + (x[2] < (a === anoU ? +ult.slice(5, 7) : 12) ? ` <span class="note">${x[2]} ${x[2] === 1 ? 'mês' : 'meses'}</span>` : ''))}</td>
-      <td>${cel(d.c, a, x => brl(x[1]) + ` <span class="note">${num(x[2])} L</span>`)}</td>
-      <td>${cel(d.m, a, x => x[1] > 0 ? brl(x[1]) : num(x[2]) + ' itens')}</td>
-      <td>${cel(d.r, a, x => num(x[1]))}</td>
-      <td>${cel(d.k, a, x => num(x[1]))}</td></tr>`).join('');
+  const cg = [...(d.gc || [])].sort((a, b) => cuOrdemCargo(a[0]) - cuOrdemCargo(b[0]));
   return `<section class="section" aria-labelledby="h-custo"><h2 id="h-custo">Quanto custa este mandato</h2>
   <div class="stats">
     ${d.s ? `<div class="stat stat-total"><h3>Salário bruto</h3><div class="big">${brl(d.s)}</div><div class="note">por mês. Folha de ${mesAno(DESP.folha)}</div></div>` : ''}
     ${pess ? `<div class="stat"><h3>Equipe do gabinete</h3><div class="big">${brl(eq)}</div><div class="note">por mês, ${num(pess)} ${pess === 1 ? 'pessoa' : 'pessoas'} (${mesAno(ult)})</div></div>` : ''}
-    ${d.s && pess ? `<div class="stat"><h3>Salário + equipe</h3><div class="big">${brl(custo)}</div><div class="note">por mês, o que a Câmara paga só com este mandato</div></div>` : ''}
+    ${d.s && pess ? `<div class="stat"><h3>Salário + equipe</h3><div class="big">${brl(d.s + eq)}</div><div class="note">por mês, o que a Câmara paga só com este mandato</div></div>` : ''}
   </div>
-  ${d.gc && d.gc.length ? `<h3 style="margin:1.2rem 0 .4rem">Cargos do gabinete (${mesAno(ult)})</h3>
-  <div class="tablewrap"><table class="t"><thead><tr><th scope="col">Cargo</th><th scope="col">Pessoas</th><th scope="col">Custo por mês</th></tr></thead><tbody>${d.gc.map(c => `<tr><td>${esc(c[0])}</td><td>${num(c[1])}</td><td>${brl(c[2])}</td></tr>`).join('')}</tbody></table></div>` : ''}
-  ${anos.length ? `<h3 style="margin:1.2rem 0 .4rem">Ano a ano</h3>
-  <div class="tablewrap"><table class="t"><thead><tr><th scope="col">Ano</th><th scope="col">Equipe do gabinete</th><th scope="col">Combustível</th><th scope="col">Material de escritório</th><th scope="col">Cópias e impressões</th><th scope="col">Cartas postadas</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
+  ${cg.length ? `<h3 class="cu-h">Quem trabalha no gabinete</h3>
+  <p class="note cu-n">Cada bonequinho é uma pessoa contratada. O valor é o que a Câmara paga por mês, no total, em cada cargo. Valores de ${mesAno(ult)}.</p>
+  <div class="cu-cargos">${cg.map(([nome, n, val]) => `<div class="cu-cargo">
+      <div class="cu-ic">${cuIconeCargo(nome)}</div>
+      <div class="cu-nm">${esc(nome)}</div>
+      <div class="cu-pessoas" role="img" aria-label="${n} ${n === 1 ? 'pessoa' : 'pessoas'}">${CU_PESSOA.repeat(n)}</div>
+      <div class="cu-qt">${n} ${n === 1 ? 'pessoa' : 'pessoas'}</div>
+      <div class="cu-vl">${brl(val)}</div>
+      <div class="cu-un">por mês${n > 1 ? ' · ' + brl(val / n) + ' por pessoa' : ''}</div>
+      <div class="cu-fatia" style="width:${100 * val / eq}%"></div></div>`).join('')}</div>
+  <div class="cu-total"><span>Total da equipe por mês</span><b>${brl(eq)}</b></div>` : ''}
+  <div id="cu-anos"></div>
   ${comoFunciona('<p>Os dados vêm do Portal da Transparência da Câmara. O salário é o valor bruto da folha de pagamento, antes dos descontos legais. A equipe é a soma do que a Câmara paga, por mês, aos assessores do gabinete.</p><p>O Portal não informa quais pessoas trabalham em cada gabinete. Por isso o Xereta mostra os cargos e os valores de cada um.</p><p>Combustível, material, cópias e cartas são o que o gabinete usou. Em material de escritório, vários itens vêm sem valor no Portal, e por isso aparecem só em quantidade. Anos sem número ainda não têm dados publicados.</p>')}
   </section>`;
+}
+function ligaCusto(v){
+  const d = despDe(v), alvo = document.getElementById('cu-anos');
+  if (!d || !alvo) return;
+  const anoU = +DESP.ate.slice(0, 4), mesU = +DESP.ate.slice(5, 7), ms = cuMetricas(d, anoU, mesU);
+  const anos = [...new Set(ms.flatMap(m => (m.arr || []).map(x => x[0])))].sort((a, b) => b - a);
+  if (!anos.length) return;
+  const doAno = (arr, a) => (arr || []).find(x => x[0] === a);
+  const pinta = foco => {
+    if (!anos.includes(FCU.ano)) FCU.ano = anos[0];
+    const reaisAno = ms.filter(m => m.reais === true).reduce((a, m) => a + (doAno(m.arr, FCU.ano) || [0, 0])[1], 0);
+    const mt = ms.find(m => m.k === FCU.m) || ms[0];
+    const linhas = (mt.arr || []).slice().sort((a, b) => a[0] - b[0]);
+    const max = Math.max(...linhas.map(mt.val), 1);
+    const parcial = linhas.some(x => x[0] === anoU) && mesU < 12;
+    alvo.innerHTML = `<h3 class="cu-h">Para onde vai o dinheiro, ano a ano</h3>
+    <p class="note cu-n">Escolha o ano e toque em um quadradinho para ver como esse gasto mudou ao longo dos anos.</p>
+    <div class="cu-anosb" role="group" aria-label="Ano">${anos.map(a => `<button type="button" class="cu-ano" data-ano="${a}" aria-pressed="${a === FCU.ano}">${a}${a === anoU && mesU < 12 ? `<small>até ${MESES_ABR[mesU - 1]}</small>` : ''}</button>`).join('')}</div>
+    <div class="cu-quad" role="group" aria-label="Tipo de gasto">${ms.map(m => {
+      const x = doAno(m.arr, FCU.ano);
+      const pc = x && m.reais === true && reaisAno ? Math.round(100 * m.val(x) / reaisAno) : null;
+      return `<button type="button" class="cu-q" data-m="${m.k}" aria-pressed="${m.k === FCU.m}">${m.ic}
+        <span class="cu-qnm">${m.nome}</span><span class="cu-qvl">${x ? m.fmt(x) : '—'}</span>
+        <span class="cu-qpc">${x ? m.sub(x) : 'sem dados em ' + FCU.ano}</span><span class="cu-qpc">${pc !== null ? pc + '% do gasto em R$' : ''}</span>
+        ${pc !== null ? `<span class="cu-fat" style="width:${pc}%"></span>` : ''}</button>`;
+    }).join('')}</div>
+    <div class="cu-graf" aria-live="polite"><h3>${mt.nome} ao longo dos anos</h3>
+      <p class="note" style="margin:0">${mt.reais === 'mat' ? 'Em reais quando o Portal informa o valor; senão, em quantidade de itens.' : mt.reais ? 'Em reais, por ano.' : 'Em quantidade, por ano.'}${parcial ? ` *${anoU} vai até ${mesAno(DESP.ate)}.` : ''}</p>
+      <div class="cu-cols">${linhas.map(x => { const h = 100 * mt.val(x) / max; return `<div class="cu-col${x[0] === FCU.ano ? ' sel' : ''}"><span class="cu-rv" style="bottom:calc(${h * .88}% + 4px)">${mt.fmt(x)}</span><div class="cu-b" style="height:${h * .88}%"></div></div>`; }).join('')}</div>
+      <div class="cu-rots">${linhas.map(x => `<span${x[0] === FCU.ano ? ' class="sel"' : ''}>${x[0]}${x[0] === anoU && mesU < 12 ? '*' : ''}</span>`).join('')}</div>
+      <div class="cu-leg"><span><i class="b"></i>ano escolhido</span><span><i class="a"></i>outros anos</span></div></div>`;
+    alvo.querySelectorAll('.cu-ano').forEach(b => b.addEventListener('click', () => { FCU.ano = +b.dataset.ano; pinta(`.cu-ano[data-ano="${b.dataset.ano}"]`); }));
+    alvo.querySelectorAll('.cu-q').forEach(b => b.addEventListener('click', () => { FCU.m = b.dataset.m; pinta(`.cu-q[data-m="${b.dataset.m}"]`); }));
+    if (foco) { const el = alvo.querySelector(foco); if (el) el.focus({preventScroll:true}); }
+  };
+  pinta();
 }
 
 /* ---------- Emendas parlamentares ---------- */
