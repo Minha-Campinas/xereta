@@ -1,4 +1,6 @@
 # Pasta de trabalho dos gastos da Prefeitura (CSVs grandes, de até 480 MB). O que vai para o site fica em gastos/.
 Contratos Prefeitura/
+# Mês atual e anterior dos gastos: o robô busca de novo na API a cada execução (não vai para o Git)
+gastos/brutos/recentes.csv.gz
 # Coleta bruta gerada a cada execução do coletar.py
 coleta.json

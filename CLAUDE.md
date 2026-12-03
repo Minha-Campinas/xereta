@@ -37,12 +37,13 @@ gastos/brutos/pagamentos-AAAA.csv.gz  ──gastos.py──►  gastos/resumo.js
 | `orcamento/AAAA.xls` | RREO do 6º bimestre da Prefeitura (Siconfi), um por ano. Alimenta a aba Orçamento |
 | `eleicao/votos-AAAA.csv`, `eleicao/locais-AAAA.csv` | Votos por local (TSE) e coordenadas. Alimentam a aba "Votos de 2024" |
 | `gastos.py` | Gera os arquivos da aba Gastos a partir de `gastos/brutos/` |
+| `gastos/brutos/fechado.json`, `gastos/brutos/recentes.csv.gz` | Controle da atualização pela API (ver Comandos). O `recentes` fica fora do Git |
 | `gastos/brutos/pagamentos-AAAA.csv.gz` | Pagamentos da Prefeitura do Portal da Transparência (fase pagamento, desde 2020), um por ano, já ligados à planilha de contratos. Comprimidos: o CSV inteiro tem 480 MB |
 | `gastos/resumo.json`, `gastos/forn-AAAA.json`, `gastos/pag/AAAA/XX.json` | Gerados pelo `gastos.py` (não editar). Totais, fornecedores por ano e cada pagamento, separados pelos 2 primeiros dígitos do CNPJ |
 | `gastos/inicio.json` | Gerado pelo `gastos.py`. Poucos números por ano (total, nº de pagamentos, nº de fornecedores, 3 maiores áreas) para o destaque da página inicial |
 | `Contratos Prefeitura/` | Pasta de trabalho local (planilhas de contratos, CSV completo). Fica fora do Git (`.gitignore`) |
 | `logo.png`, `favicon.png`, `apple-touch-icon.png` | Imagens |
-| `.github/workflows/main.yml` | Atualização automática: todo dia às 6h e 20h (Brasília), roda `coletar.py` e `--refazer-legs` e faz commit como `robo-xereta` |
+| `.github/workflows/main.yml` | Atualização automática: todo dia às 6h e 20h (Brasília), roda `coletar.py`, `--refazer-legs` e `gastos.py --api` e faz commit como `robo-xereta` |
 | `.github/workflows/legislatura.yml` | Manual: coleta uma legislatura anterior (`--leg N`) |
 
 ## Comandos
@@ -56,9 +57,19 @@ python coletar.py --refazer-legs       # refaz leg-N.html com o modelo.html atua
 python coletar.py --leg 18             # coleta uma legislatura anterior
 python gastos.py --importar "Contratos Prefeitura\pagamentos-2020-2026.csv"  # divide os pagamentos por ano em gastos/brutos/ e gera gastos/
 python gastos.py                       # só refaz gastos/ a partir de gastos/brutos/
+python gastos.py --api                 # busca os meses novos na API de Dados Abertos da Prefeitura e refaz gastos/
+python gastos.py --api 2026-09 2026-10 # busca de novo só esses meses
 ```
 
-A aba Gastos **não é atualizada pelo robô**: quando houver pagamentos novos, monte o CSV completo (mesmas colunas), rode `gastos.py --importar` e faça commit de `gastos/`. Os arquivos só são regravados quando o conteúdo muda, então os anos fechados não mexem no histórico.
+A aba Gastos **é atualizada pelo robô** com `gastos.py --api` (cerca de 1 minuto):
+- A API (`portal-transparencia.campinas.sp.gov.br/index.php?action=ws&mode=getDespesas`) devolve as mesmas linhas da consulta de Despesas do Portal. Ela não manda cabeçalho CORS, por isso o site não pode chamá-la direto.
+- **Defeito da API:** pedir só um mês com menos de 31 dias devolve lista vazia. O `baixar_mes()` pede o mês junto com o seguinte e filtra pela data.
+- Área, tipo de gasto e forma de contratação são copiados do histórico (tabelas fixas). Quando aparece um órgão, natureza ou tipo de licitação novo, o log avisa e é preciso conferir.
+- A ligação com a planilha de contratos também vem do histórico (mesmo empenho, depois processo + CNPJ, nº do contrato + CNPJ, só o processo). **Contratos assinados depois da última importação não se ligam sozinhos**: esses pagamentos ficam com a descrição do Portal até a próxima importação.
+- O mês atual e o anterior ainda recebem lançamentos. Eles ficam em `gastos/brutos/recentes.csv.gz` (fora do Git) e são buscados de novo a cada execução. Quando um mês fica mais velho que isso, entra de vez no `pagamentos-AAAA.csv.gz`, e `gastos/brutos/fechado.json` guarda até que mês os arquivos por ano estão completos. Assim o robô não regrava 7 MB de `.csv.gz` duas vezes por dia.
+- Travas: se a API falhar ou devolver menos de 90% dos pagamentos que já temos de um mês, nada é alterado e o resto do robô segue.
+
+Para religar os contratos novos, refaça o CSV completo (mesmas colunas), rode `gastos.py --importar` e faça commit de `gastos/`. Os arquivos só são regravados quando o conteúdo muda, então os anos fechados não mexem no histórico.
 
 Para testar uma mudança no `modelo.html` sem coletar de novo: `python coletar.py --refazer-legs` (gera `leg-18.html`) ou, se houver um `coleta.json` local, `--bruto coleta.json`. Depois abra o HTML gerado no navegador. Abrindo direto do disco (`file:`), o `fetch('legislaturas.json')` falha e o seletor de legislatura não aparece; para ver tudo, sirva a pasta com `python -m http.server`.
 
@@ -70,7 +81,7 @@ Neste computador o `git` não está no PATH do PowerShell.
 - **SAPL** (`https://sapl.campinas.sp.leg.br/api`): parlamentares, partidos, filiações, mandatos, sessões, pauta, votações, votos, presença, comissões, reuniões, relatorias, matérias. Listas sempre com `o=id` (sem isso a API repete e pula linhas).
 - **Emendas parlamentares**: planilha do Google em CSV (`EMENDAS_URL`, pode vir de variável de ambiente). Só entram pagamentos com `VL_PAGO > 0`. CPFs são removidos. Se a planilha falhar, reaproveita as emendas do `index.html` publicado.
 - **Orçamento**: RREO do Siconfi em `orcamento/`. IPCA e população em `IPCA_ANO` e `POP_CAMPINAS`. Anos novos são buscados nas APIs do IBGE.
-- **Gastos da Prefeitura**: pagamentos do Portal da Transparência (`portal-transparencia.campinas.sp.gov.br`, Despesas, fase pagamento), baixados mês a mês e ligados à planilha de contratos (processo + CNPJ, depois nº do contrato + CNPJ, depois só o processo). Áreas, grupos de gasto (pela natureza da despesa) e origem do dinheiro (4º dígito da fonte) já vêm classificados no CSV. Nomes de quem recebe aparecem como no Portal, que já mascara os CPFs.
+- **Gastos da Prefeitura**: pagamentos do Portal da Transparência (`portal-transparencia.campinas.sp.gov.br`, Despesas, fase pagamento), baixados mês a mês e ligados à planilha de contratos (processo + CNPJ, depois nº do contrato + CNPJ, depois só o processo). Áreas, grupos de gasto (pela natureza da despesa) e origem do dinheiro (4º dígito da fonte) já vêm classificados no CSV. Nomes de quem recebe aparecem como no Portal, que já mascara os CPFs. Mas o Portal às vezes escreve o CPF completo na descrição: o `gastos.py` troca esses números por `***` (`CPF`).
 - **Eleição**: CSVs do TSE em `eleicao/`. O nome do candidato é ligado ao parlamentar pelo nome completo no SAPL (igual, contido ou parecido).
 
 Classificações feitas no Python e que costumam precisar de ajuste:
