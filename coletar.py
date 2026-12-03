@@ -328,6 +328,107 @@ def emendas_de_csv(texto, hoje=None):
     return dict(atualizado=hoje or HOJE, total=round(sum(x['pago'] for x in v), 2), o=list(obs_tab), a=areas, v=v)
 
 
+# ---------------------------------------------------------------- despesas dos gabinetes (Portal da Transparência da Câmara)
+# API aberta, sem login e sem paginação (cada endereço devolve tudo de uma vez).
+# O campo idSAPL do vereador é o mesmo id do parlamentar no SAPL. Só o salário vem da folha de pagamento, sem id:
+# lá o vereador é ligado pelo nome completo (conferido em montar()).
+TRANSP = 'https://transparencia.campinas.sp.leg.br/api/v1'
+DESP_DESDE = 2022      # ano em que começam os dados de equipe dos gabinetes
+ENDPOINTS_DESP = {
+    'gab': '/recursos-humanos/despesas-com-funcionarios-por-gabinete/',
+    'comb': '/despesas-parlamentares-e-administrativas/despesas-com-combustivel-por-vereador/',
+    'mat': '/despesas-parlamentares-e-administrativas/despesas-com-material-de-escritorio-por-vereador/',
+    'rep': '/despesas-parlamentares-e-administrativas/despesas-com-reprografia-por-vereador/',
+    'cor': '/despesas-parlamentares-e-administrativas/despesas-com-correspondencia-por-vereador/',
+}
+
+
+def coletar_despesas():
+    """Baixa gabinete, combustível, material, cópias, correspondência e a folha dos vereadores.
+    Devolve só o que a página usa, já somado por vereador (idSAPL) e por ano."""
+    log('Baixando as despesas dos gabinetes (Portal da Transparência da Câmara)...')
+    try:
+        d = {}
+        for k, ep in ENDPOINTS_DESP.items():
+            d[k] = get(TRANSP + ep)
+            if not isinstance(d[k], list) or not d[k]:
+                raise ValueError(f'resposta vazia em {ep}')
+        out = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(float)))
+
+        def vid(r):
+            v = r.get('vereador') or {}
+            return v.get('idSAPL')
+
+        ult = ''   # último mês da equipe
+        for r in d['gab']:
+            if vid(r) and r['data_referencia'][:4] >= str(DESP_DESDE):
+                ult = max(ult, r['data_referencia'][:7])
+        meses_g = collections.defaultdict(set)
+        cargos_ult = collections.defaultdict(list)
+        for r in d['gab']:
+            i, ym = vid(r), r['data_referencia'][:7]
+            if not i or ym[:4] < str(DESP_DESDE):
+                continue
+            out[i]['g'][ym[:4]] += float(r['total_mes'])
+            meses_g[(i, ym[:4])].add(ym)
+            if ym == ult:
+                cargos_ult[i].append([r['cargo']['nome'].title(), r['vagas_ocupadas'], round(float(r['total_mes']), 2)])
+        for r in d['comb']:
+            if vid(r) and r['ano'] >= DESP_DESDE:
+                out[vid(r)]['c'][str(r['ano'])] += float(r['custo_total'] or 0)
+                out[vid(r)]['cl'][str(r['ano'])] += float(r['litros'] or 0)
+        for r in d['mat']:
+            if vid(r) and r['ano'] >= DESP_DESDE:
+                out[vid(r)]['m'][str(r['ano'])] += float(r['custo_total'] or 0)
+                out[vid(r)]['mq'][str(r['ano'])] += float(r['quantidade'] or 0)
+        for r in d['rep']:
+            if vid(r) and r['ano'] >= DESP_DESDE:
+                out[vid(r)]['r'][str(r['ano'])] += float(r['quantidade'] or 0)
+        for r in d['cor']:
+            if vid(r) and r['ano'] >= DESP_DESDE:
+                out[vid(r)]['k'][str(r['ano'])] += float(r['quantidade'] or 0)
+        anos = sorted({a for i in out.values() for k in i.values() for a in k})
+        v = {}
+        for i, m in out.items():
+            v[str(i)] = dict(
+                g=[[int(a), round(m['g'][a], 2), len(meses_g[(i, a)])] for a in anos if a in m['g']],
+                gc=sorted(cargos_ult.get(i, []), key=lambda x: -x[2]),
+                c=[[int(a), round(m['c'][a], 2), round(m['cl'][a])] for a in anos if a in m['c']],
+                m=[[int(a), round(m['m'][a], 2), round(m['mq'][a])] for a in anos if a in m['m']],
+                r=[[int(a), round(m['r'][a])] for a in anos if a in m['r']],
+                k=[[int(a), round(m['k'][a])] for a in anos if a in m['k']])
+        # folha: salário bruto de cada vereador no mês mais recente publicado (mes 13 = 13º salário, fica de fora)
+        sal, ref = {}, None
+        hoje = datetime.now(FUSO)
+        ano_, mes_ = hoje.year, hoje.month
+        for _ in range(8):
+            folha = get(f'{TRANSP}/recursos-humanos/remuneracao-de-servidores/?ano={ano_}&mes={mes_}') or []
+            ver = [x for x in folha if x.get('des_grupo') == 'VEREADORES']
+            if len(ver) >= 20:
+                sal = {chave_nome(x['nome_servidor']): float(x['bruto']) for x in ver}
+                ref = f'{ano_}-{mes_:02d}'
+                break
+            mes_ -= 1
+            if mes_ == 0:
+                ano_, mes_ = ano_ - 1, 12
+        if not sal:
+            raise ValueError('não achei a folha dos vereadores')
+        log(f'Despesas: {len(v)} vereadores, equipe até {ult}, folha de {ref} ({len(sal)} vereadores)')
+        return dict(ate=ult, folha=ref, sal=sal, v=v)
+    except Exception as e:
+        log(f'Aviso: não foi possível atualizar as despesas dos gabinetes ({e}).')
+        try:
+            html = open('index.html', encoding='utf-8').read()
+            m = re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S)
+            ant = json.loads(m.group(1).replace('<\\/', '</')).get('DESP') if m else None
+        except Exception:
+            ant = None
+        if ant:
+            log('Mantendo as despesas da última publicação.')
+            ant['pronto'] = True    # já está no formato final (por pessoa), montar() não refaz
+        return ant
+
+
 def emendas_anteriores():
     """Se a planilha falhar, reaproveita as emendas do index.html publicado, para a aba não sumir do site."""
     try:
@@ -796,6 +897,40 @@ def ler_eleicao(V):
     return dict(ano=ano, L=L, C=C, n=len(cols))
 
 
+def montar_despesas(desp, V):
+    """Junta, para cada vereador em exercício, as despesas (ligadas pelo id do SAPL) e o salário bruto
+    (ligado pelo nome completo: igual, depois palavras do nome do SAPL contidas, depois nome parecido)."""
+    import difflib
+    sal = desp['sal']
+    v_out, usados = {}, set()
+    for p in V:
+        d = desp['v'].get(str(p['id']))
+        if not p['ativo'] or not d:
+            continue
+        k = chave_nome(p.get('completo') or p['nome'])
+        achado = k if k in sal else None
+        if not achado:
+            pal = set(k.split())
+            cand = [n for n in sal if pal <= set(n.split())]
+            if len(cand) == 1:
+                achado = cand[0]
+            else:
+                prox = difflib.get_close_matches(k, list(sal), n=1, cutoff=0.88)
+                achado = prox[0] if prox else None
+            if achado:
+                log(f'Despesas: "{p["nome"]}" ({p.get("completo")}) ligado a "{achado}" na folha')
+        if achado and achado not in usados:
+            usados.add(achado)
+            d = dict(d, s=sal[achado])
+        else:
+            log(f'Despesas: sem salário na folha para "{p["nome"]}" ({p.get("completo")})')
+        v_out[str(p['id'])] = d
+    sobra = sorted(set(sal) - usados)
+    if sobra:
+        log('Despesas: vereadores da folha sem página ativa no Xereta: ' + ', '.join(sobra))
+    return dict(ate=desp['ate'], folha=desp['folha'], v=v_out)
+
+
 def montar(R, saida='index.html'):
     hoje = R.get('hoje') or HOJE
     leg = R.get('legislatura') or {}
@@ -922,6 +1057,14 @@ def montar(R, saida='index.html'):
                 dados['ELE'] = ele
         except Exception as e:
             log(f'Eleição: não consegui ler a pasta {PASTA_ELE} ({e})')
+    if atual and R.get('despesas'):
+        desp = R['despesas']
+        if not desp.get('pronto'):
+            desp = montar_despesas(desp, V)
+        else:
+            desp = {k: x for k, x in desp.items() if k != 'pronto'}
+        if desp and desp['v']:
+            dados['DESP'] = desp
     if atual and R.get('emendas'):
         dados['EME'] = R['emendas']
         nomes = {chave_nome(v['nome']) for v in V}
@@ -962,6 +1105,7 @@ if __name__ == '__main__':
         R = coletar(leg_num)
         if not leg_num:
             R['emendas'] = coletar_emendas()
+            R['despesas'] = coletar_despesas()
         json.dump(R, open('coleta.json', 'w', encoding='utf-8'), ensure_ascii=False)
         if leg_num:
             # guarda a coleta da legislatura anterior (compactada) para refazer a página quando o modelo mudar
