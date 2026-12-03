@@ -39,6 +39,7 @@ gastos/brutos/pagamentos-AAAA.csv.gz  ──gastos.py──►  gastos/resumo.js
 | `gastos.py` | Gera os arquivos da aba Gastos a partir de `gastos/brutos/` |
 | `gastos/brutos/pagamentos-AAAA.csv.gz` | Pagamentos da Prefeitura do Portal da Transparência (fase pagamento, desde 2020), um por ano, já ligados à planilha de contratos. Comprimidos: o CSV inteiro tem 480 MB |
 | `gastos/resumo.json`, `gastos/forn-AAAA.json`, `gastos/pag/AAAA/XX.json` | Gerados pelo `gastos.py` (não editar). Totais, fornecedores por ano e cada pagamento, separados pelos 2 primeiros dígitos do CNPJ |
+| `gastos/inicio.json` | Gerado pelo `gastos.py`. Poucos números por ano (total, nº de pagamentos, nº de fornecedores, 3 maiores áreas) para o destaque da página inicial |
 | `Contratos Prefeitura/` | Pasta de trabalho local (planilhas de contratos, CSV completo). Fica fora do Git (`.gitignore`) |
 | `logo.png`, `favicon.png`, `apple-touch-icon.png` | Imagens |
 | `.github/workflows/main.yml` | Atualização automática: todo dia às 6h e 20h (Brasília), roda `coletar.py` e `--refazer-legs` e faz commit como `robo-xereta` |
@@ -84,6 +85,7 @@ Proteção: se a coleta vier com menos de 100 votações ou menos de 20 parlamen
 - **Navegação por hash** (SPA): `VIEWS` e `rota()`, perto do fim do script. Rotas: `#inicio`, `#votacoes`, `#busca`, `#afinidade`, `#projetos`, `#emendas`, `#orcamento`, `#gastos`, `#presenca`, `#comissoes`, `#vereadores`, `#eleicao`, `#sobre`, mais `#v-ID` (parlamentar), `#s-ID` (sessão) e `#c-ID` (comissão).
 - Cada seção tem uma função `viewX()` que escreve HTML em `#app` por template string. Use `esc()` para qualquer texto vindo dos dados.
 - Menus: `nav.tabs#menuSec` (topo/lateral) e `nav.botnav` (barra de baixo no celular). As abas Projetos, Emendas, Orçamento e Eleição ficam `hidden` e só aparecem se os dados existirem (`D.PROJ`, `D.EME`, `D.ORC`, `D.ELE`).
+- O menu é dividido em grupos: **Câmara** (roxo, `--p1`) e **Prefeitura** (laranja, `--p2`). Cada grupo tem um título `p.mgrupo` (`mg-cam`, `mg-pref`) e os links levam `data-g="cam"` ou `data-g="pref"`. Seção nova: ponha o link no grupo certo. Um grupo sem nenhum link visível tem o título escondido. A página inicial (`viewInicio`) repete os mesmos grupos ("Na Câmara" e "Na Prefeitura") com as mesmas cores, e mostra os destaques de Emendas e de Gastos (este lido de `gastos/inicio.json`).
 - Legislatura encerrada (`D.LEG.atual === false`): aparece uma faixa de aviso e não há Orçamento, Gastos, Eleição nem Emendas.
 - A aba Gastos (`viewGastos`) fica toda dentro de uma função própria e usa classes com prefixo `g-`, para não esbarrar nos nomes das outras seções. Abrindo do disco (`file:`), ela não carrega: sirva a pasta com `python -m http.server`.
 - Mapas: Leaflet carregado sob demanda do jsDelivr.

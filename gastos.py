@@ -124,6 +124,13 @@ def gerar():
     resumo = {'ate': ultima, 'anos': {a: [round(total[a]), n[a]] for a in sorted(total)}, **L,
               'cubo': sorted([list(k) + [round(v)] for k, v in cubo.items() if round(v)])}
     mudou += grava(os.path.join(PASTA, 'resumo.json'), js(resumo))
+    # inicio.json: poucos números para o destaque da página inicial (arquivo pequeno, sem precisar baixar o resumo)
+    areas = C.defaultdict(C.Counter)
+    for (a, m, s, g, l, o), v in cubo.items():
+        areas[a][L['SEC'][s]] += v
+    nforn = C.Counter(a for a, c in {(k[0], k[5]) for k, x in forn.items() if round(x[0])})   # mesma conta da aba Gastos
+    inicio = {'ate': ultima, 'anos': {a: [round(total[a]), n[a], nforn[a], [[s, round(v)] for s, v in areas[a].most_common(3)]] for a in sorted(total)}}
+    mudou += grava(os.path.join(PASTA, 'inicio.json'), js(inicio))
     for a in sorted(total):
         F = sorted([list(k[1:]) + [round(x[0]), x[1], x[2], x[3]] for k, x in forn.items() if k[0] == a and round(x[0])])
         cs = sorted({f[4] for f in F})

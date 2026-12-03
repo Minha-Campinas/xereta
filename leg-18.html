@@ -362,7 +362,24 @@ input[type=date]{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);
 .paths.three{grid-template-columns:repeat(3,1fr);margin-top:0}
 @media (max-width:760px){.paths.three{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.paths.two,.paths.three{grid-template-columns:1fr}}
-.paths.two .path,.paths.three .path{min-height:0}
+.paths.two .path,.paths.three .path,.paths.one .path{min-height:0}
+.paths.one{grid-template-columns:1fr;margin-top:0}
+/* Início: grupos Câmara (roxo) e Prefeitura (laranja), com as mesmas cores do menu */
+.grupo-tit{display:flex;align-items:center;gap:.6rem;margin-bottom:.2rem}
+.grupo-tit::before{content:"";flex:none;width:1.1rem;height:1.1rem;border:2px solid var(--bd);background:var(--gc)}
+.grupo-tit.cam,.path.cam{--gc:var(--p1)} .grupo-tit.pref,.path.pref{--gc:var(--p2)}
+.grupo-tit+.note{margin:0 0 .9rem}
+.paths .path.cam .ico{background:var(--p1);color:#fff}
+.paths .path.pref .ico{background:var(--p2);color:#4d3f36}
+.paths .path.cam,.paths .path.pref{border-left:6px solid var(--gc)}
+.destaques{display:grid;gap:1.2rem;margin-top:1.75rem}
+.destaques>.eme-hero{margin:0}
+.destaques.dois{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.destaques .eme-hero{display:flex;flex-direction:column;align-items:flex-start}
+.destaques .eme-hero .btn{margin-top:auto}
+.destaques .gas-hero{background:color-mix(in srgb,var(--p2) 18%,var(--surface))}
+.destaques .gas-hero[hidden]{display:none}
+.destaques .gas-hero .eme-big strong{color:inherit;text-decoration:underline;text-decoration-color:var(--p2);text-decoration-thickness:.12em}
 .latest.col{flex-direction:column;align-items:flex-start}
 .linkrow{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 
@@ -429,7 +446,15 @@ td.obs details p{margin:.4rem 0 0;color:var(--ink)}
 .mhead h2{margin:0;font-size:1.2rem;overflow-wrap:anywhere}
 .mbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1rem 1.25rem 1.5rem}
 @media (max-width:600px){.modal-ov{padding:0}.modal{max-height:100vh;height:100%}@supports (height:100dvh){.modal{max-height:100dvh;height:100dvh}}}
-nav.tabs a[hidden]{display:none}
+nav.tabs a[hidden],nav.tabs .mgrupo[hidden]{display:none}
+/* menu em grupos: Câmara (roxo) e Prefeitura (laranja). Título do grupo com um quadradinho da cor; cada item com uma faixa da cor à esquerda */
+nav.tabs .mgrupo{margin:.8rem 0 .15rem;padding:0 .7rem;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);display:flex;align-items:center;gap:.45rem;flex:none}
+nav.tabs .mgrupo::before{content:"";width:.8rem;height:.8rem;border:2px solid var(--bd);background:var(--gc)}
+nav.tabs .mg-cam,nav.tabs a[data-g="cam"]{--gc:var(--p1)}
+nav.tabs .mg-pref,nav.tabs a[data-g="pref"]{--gc:var(--p2)}
+nav.tabs .mg-mais{margin:.5rem .7rem .2rem;padding:0;height:0;border-top:2px solid var(--line)}
+nav.tabs .mg-mais::before{display:none}
+nav.tabs a[data-g],nav.tabs a[data-g][aria-current="page"]{border-left:5px solid var(--gc)}
 .ebar{height:.9rem;border:2px solid var(--bd);background:var(--soft);min-width:5rem;overflow:hidden}
 .ebar i{display:block;height:100%;background:var(--accent)}
 .ebar.outros i{background:var(--aus)}
@@ -951,7 +976,26 @@ tr.psel td{background:var(--accent-soft)}
   @supports (height:100dvh){header.top.aberto nav.tabs{max-height:min(70dvh,calc(var(--vh,100dvh) - 100px))}}
 }
 /* ---------- Gastos da Prefeitura (#gastos). Classes com prefixo g- para não esbarrar nas outras seções ---------- */
-.g-barra{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--bd);padding:.6rem 0;margin:1rem 0}
+/* a barra tem sempre a mesma borda e o mesmo espaço (transparentes); ao grudar no alto, só ganha fundo, borda e sombra: nada pula */
+.g-barra{position:sticky;top:calc(var(--topo-h,0px) + .5rem);z-index:10;border:2px solid transparent;padding:.55rem .8rem;margin:1rem -.8rem;transition:background-color .15s,box-shadow .15s,border-color .15s}
+.g-barra.g-flutua{background:var(--surface);border-color:var(--bd);box-shadow:4px 4px 0 var(--sh)}
+#gsentinela{height:1px}
+.g-rank{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.55rem}
+.g-rank li{display:grid;grid-template-columns:2.4rem minmax(10rem,1.3fr) 1fr 6.5rem;gap:.7rem;align-items:center;background:var(--surface);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--sh);padding:.5rem .8rem}
+.g-rank .g-pos{font-family:var(--display);font-size:2rem;line-height:1;color:var(--accent);text-align:center}
+.g-rank .g-rnome{min-width:0;line-height:1.25}
+.g-rank .g-trilho{height:1.1rem;border:2px solid var(--bd);background:var(--soft)}
+.g-rank .g-enc{display:block;height:100%;background:var(--p2)}
+.g-rank .g-v{text-align:right;font-weight:800;line-height:1.2}
+.g-painel{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0 0;padding:.7rem;border:2px solid var(--bd);background:var(--soft)}
+.g-painel.g-filtrado{background:var(--accent-soft);border-color:var(--accent)}
+.g-painel .g-ptit{grid-column:1 / -1;margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.g-painel.g-filtrado .g-ptit{color:var(--accent)}
+.g-ptile{background:var(--surface);border:2px solid var(--bd);padding:.45rem .6rem;min-width:0}
+.g-ptile .g-l{font-size:.78rem;font-weight:700;color:var(--muted)}
+.g-ptile .g-pn{font-family:var(--display);font-size:1.6rem;line-height:1.05;overflow-wrap:anywhere}
+.g-ptile .g-pn .g-forn{font-family:var(--body);font-size:.9rem}
+.g-ptile .g-ps{font-size:.78rem;color:var(--muted)}
 .g-barra .g-linha{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .g-barra .chip small{font-weight:400}
 .g-ativo{display:inline-flex;align-items:center;gap:.3rem;background:var(--accent-soft);border:2px solid var(--accent);padding:.1rem .5rem;font-size:.85rem;font-weight:700}
@@ -1037,7 +1081,9 @@ body.g-travado{overflow:hidden}
 .g-mini div span{position:absolute;bottom:-1.4rem;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
 .g-aviso{background:var(--warn-bg);color:var(--warn-ink);border:2px solid currentColor;padding:.6rem .8rem;font-size:.9rem}
 @media (max-width:640px){
-  .g-barra{position:static}
+  .g-barra{position:static;margin:1rem 0;padding:0}
+  .g-barra.g-flutua{background:none;border-color:transparent;box-shadow:none}
+  .g-rank li{grid-template-columns:2rem minmax(0,1fr) auto}.g-rank .g-trilho{grid-column:2 / -1;grid-row:2}
   .g-dois{grid-template-columns:1fr}
   .g-br{grid-template-columns:1fr 5.5rem}.g-br .g-trilho{grid-column:1 / -1;grid-row:2}
   .g-icones,.g-icones.g-grupos{grid-template-columns:repeat(2,1fr)}
@@ -1063,16 +1109,19 @@ body.g-travado{overflow:hidden}
     </div>
     <nav class="tabs" id="menuSec" aria-label="Seções">
       <a href="#inicio" data-view="inicio" class="nb">Início</a>
-      <a href="#votacoes" data-view="votacoes" class="nb">Votações</a>
-      <a href="#afinidade" data-view="afinidade">Afinidade</a>
-      <a href="#projetos" data-view="projetos" id="tabProj" hidden>Projetos</a>
-      <a href="#emendas" data-view="emendas" id="tabEme" class="nb" hidden>Emendas</a>
-      <a href="#orcamento" data-view="orcamento" id="tabOrc" hidden>Orçamento</a>
-      <a href="#gastos" data-view="gastos" id="tabGas">Gastos</a>
-      <a href="#presenca" data-view="presenca">Presença</a>
-      <a href="#comissoes" data-view="comissoes">Comissões</a>
-      <a href="#vereadores" data-view="vereadores" class="nb">Parlamentares</a>
-      <a href="#eleicao" data-view="eleicao" id="tabEle" hidden>Votos de 2024</a>
+      <p class="mgrupo mg-cam" aria-hidden="true">Câmara</p>
+      <a href="#votacoes" data-view="votacoes" class="nb" data-g="cam" aria-label="Câmara: Votações">Votações</a>
+      <a href="#projetos" data-view="projetos" id="tabProj" data-g="cam" aria-label="Câmara: Projetos" hidden>Projetos</a>
+      <a href="#vereadores" data-view="vereadores" class="nb" data-g="cam" aria-label="Câmara: Parlamentares">Parlamentares</a>
+      <a href="#afinidade" data-view="afinidade" data-g="cam" aria-label="Câmara: Afinidade">Afinidade</a>
+      <a href="#presenca" data-view="presenca" data-g="cam" aria-label="Câmara: Presença">Presença</a>
+      <a href="#comissoes" data-view="comissoes" data-g="cam" aria-label="Câmara: Comissões">Comissões</a>
+      <a href="#emendas" data-view="emendas" id="tabEme" class="nb" data-g="cam" aria-label="Câmara: Emendas" hidden>Emendas</a>
+      <a href="#eleicao" data-view="eleicao" id="tabEle" data-g="cam" aria-label="Câmara: Votos de 2024" hidden>Votos de 2024</a>
+      <p class="mgrupo mg-pref" aria-hidden="true">Prefeitura</p>
+      <a href="#orcamento" data-view="orcamento" id="tabOrc" data-g="pref" aria-label="Prefeitura: Orçamento" hidden>Orçamento</a>
+      <a href="#gastos" data-view="gastos" id="tabGas" data-g="pref" aria-label="Prefeitura: Gastos">Gastos</a>
+      <p class="mgrupo mg-mais" aria-hidden="true"></p>
       <a href="#sobre" data-view="sobre">Sobre os dados</a>
       <a href="https://actionnetwork.org/forms/fale-com-a-gente" target="_blank" rel="noopener" class="fale">Fale com a gente<span aria-hidden="true">&nbsp;↗</span></a>
     </nav>
@@ -1427,15 +1476,33 @@ const ICO = {
   orc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   pre:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 11l2 2 4-4"/></svg>',
   eme:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3a3.2 3.2 0 0 0-2.6-1.3c-1.7 0-3 .9-3 2.1s1.2 1.7 3 2 3 .9 3 2.1-1.3 2.1-3 2.1a3.3 3.3 0 0 1-2.9-1.5"/><path d="M12 6v2M12 16v2"/></svg>',
-  com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="14" r="2.5"/><circle cx="19" cy="14" r="2.5"/><path d="M8 21a4 4 0 0 1 8 0M1.5 21a3.5 3.5 0 0 1 6 0M16.5 21a3.5 3.5 0 0 1 6 0"/></svg>'
+  com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="14" r="2.5"/><circle cx="19" cy="14" r="2.5"/><path d="M8 21a4 4 0 0 1 8 0M1.5 21a3.5 3.5 0 0 1 6 0M16.5 21a3.5 3.5 0 0 1 6 0"/></svg>',
+  proj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  afi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>',
+  ele:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  gas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13"/><path d="M2.5 10h19M6 15h4"/></svg>'
 };
 function viewInicio(){
   const u = ultima; const uv = u ? votosSessao[u.id] : [];
   const apr = uv.filter(v => RESG.aprov.includes(v.res)).length;
-  app.innerHTML = `<section class="hero"><div class="hero-txt"><h1>Acompanhe a Câmara de Campinas</h1>
-    <p>Quer saber o que acontece na Câmara de Campinas? Comece a xeretar por aqui.</p></div>
+  const comPref = LEG.atual !== false;     // Prefeitura (Orçamento e Gastos) só na legislatura atual
+  const caminho = (g, href, ico, tit, txt) => `<a class="path ${g}" href="${href}"><span class="ico">${ico}</span><strong>${tit}</strong><span>${txt}</span></a>`;
+  const camara = [
+    PROJ.length ? caminho('cam', '#projetos', ICO.proj, 'Projetos', 'O que os parlamentares propõem, por área e por autor.') : '',
+    caminho('cam', '#afinidade', ICO.afi, 'Afinidade', 'Quem vota junto com quem nas votações.'),
+    caminho('cam', '#presenca', ICO.pre, 'Presença', 'Quem compareceu às sessões.'),
+    caminho('cam', '#comissoes', ICO.com, 'Comissões', 'Quem analisa os projetos e as reuniões.'),
+    EME ? caminho('cam', '#emendas', ICO.eme, 'Emendas', `Quanto cada parlamentar indicou, para quais áreas, e quais fornecedores mais receberam. ${brlMi(EME.total)} em pagamentos.`) : '',
+    D.ELE && comPref ? caminho('cam', '#eleicao', ICO.ele, 'Votos de 2024', 'Onde cada parlamentar teve mais votos na eleição.') : ''
+  ].filter(Boolean);
+  const prefeitura = [
+    D.ORC ? caminho('pref', '#orcamento', ICO.orc, 'Orçamento', 'De onde vem e para onde vai o dinheiro da Prefeitura, ano a ano.') : '',
+    comPref ? caminho('pref', '#gastos', ICO.gas, 'Gastos', 'Cada pagamento da Prefeitura desde 2020: quanto, para quem e em qual área.') : ''
+  ].filter(Boolean);
+  app.innerHTML = `<section class="hero"><div class="hero-txt"><h1>${comPref ? 'Acompanhe a Câmara e a Prefeitura de Campinas' : 'Acompanhe a Câmara de Campinas'}</h1>
+    <p>${comPref ? 'O que os vereadores votam e como a Prefeitura gasta o dinheiro da cidade. Comece a xeretar por aqui.' : 'Quer saber o que acontece na Câmara de Campinas? Comece a xeretar por aqui.'}</p></div>
     <div class="passeio"><canvas id="cena" width="320" height="180" aria-hidden="true"></canvas><canvas id="passeio" width="320" height="64" role="img" aria-label="Animação: o cachorro do Xereta entra pulando, anda, fareja o chão e sai correndo"></canvas><canvas id="cenaF" width="320" height="180" aria-hidden="true"></canvas></div></section>
-  ${EME ? emendasDestaque() : ''}
+  ${(() => { const e = EME ? emendasDestaque() : ''; return e || comPref ? `<div class="destaques${e && comPref ? ' dois' : ''}">${e}${comPref ? '<section class="eme-hero gas-hero" id="gasHome" aria-labelledby="h-gah" hidden></section>' : ''}</div>` : ''; })()}
   <section class="crs" id="crs" aria-labelledby="h-ver" aria-roledescription="carrossel">
     <div class="crs-topo"><h2 id="h-ver">Parlamentares</h2>
       <div class="crs-ctl"><button type="button" class="tool" id="crsAnt" aria-label="Voltar o carrossel">‹</button><button type="button" class="tool" id="crsPausa" aria-pressed="false" aria-label="Pausar o carrossel">${ICO_PAUSA}</button><button type="button" class="tool" id="crsProx" aria-label="Avançar o carrossel">›</button></div></div>
@@ -1445,19 +1512,38 @@ function viewInicio(){
   <section class="section atalhos" aria-label="Por onde começar">
     ${u ? `<div class="latest col"><div><div class="note">Última sessão com votações</div><strong style="font-size:1.2rem">${esc(tipoCurto(u))} de ${fmtData(u.d)}</strong><div class="note">${num(uv.length)} votações, ${num(apr)} aprovadas${PRES[u.id] ? `, ${PRES[u.id].size} parlamentares presentes` : ''}</div></div>
       <div class="linkrow"><a class="btn" href="#s-${u.id}">Ver a última sessão</a><a class="btn ghost" href="#busca">Buscar votações por período</a></div></div>` : ''}
-    <nav class="paths ${(!!EME + !!D.ORC) === 1 ? 'three' : 'two'}" aria-label="Outras seções">
-      ${EME ? `<a class="path" href="#emendas"><span class="ico">${ICO.eme}</span><strong>Emendas</strong><span>Quanto cada parlamentar indicou, para quais áreas, e quais fornecedores mais receberam. ${brlMi(EME.total)} em pagamentos.</span></a>` : ''}
-      ${D.ORC ? `<a class="path" href="#orcamento"><span class="ico">${ICO.orc}</span><strong>Orçamento</strong><span>De onde vem e para onde vai o dinheiro da Prefeitura, ano a ano.</span></a>` : ''}
-      <a class="path" href="#presenca"><span class="ico">${ICO.pre}</span><strong>Presença</strong><span>Quem compareceu às sessões.</span></a>
-      <a class="path" href="#comissoes"><span class="ico">${ICO.com}</span><strong>Comissões</strong><span>Quem analisa os projetos e as reuniões.</span></a>
-    </nav>
   </section>
+  <section class="section" aria-labelledby="h-gcam"><h2 id="h-gcam" class="grupo-tit cam">Na Câmara</h2>
+    <p class="note">O que os parlamentares votam, propõem e fazem.</p>
+    <nav class="paths three" aria-labelledby="h-gcam">${camara.join('')}</nav></section>
+  ${prefeitura.length ? `<section class="section" aria-labelledby="h-gpref"><h2 id="h-gpref" class="grupo-tit pref">Na Prefeitura</h2>
+    <p class="note">O dinheiro da cidade: o que foi planejado e o que foi pago.</p>
+    <nav class="paths ${prefeitura.length === 1 ? 'one' : 'two'}" aria-labelledby="h-gpref">${prefeitura.join('')}</nav></section>` : ''}
   <section class="section" aria-labelledby="h-cal"><h2 id="h-cal">Sessões no calendário</h2>
     <div class="cal calhome" id="cal"></div></section>`;
   passeioXereta(document.getElementById('passeio'));
   cenaXereta(document.getElementById('cena'), document.getElementById('cenaF'));
   carrossel(document.getElementById('crs'));
   calendario(document.getElementById('cal'), {picker:true});
+  if (comPref) gastosDestaque();
+}
+/* Destaque dos gastos na página inicial: lê gastos/inicio.json (poucos números). Se não carregar, o quadro fica escondido. */
+let GAS_INICIO = null;
+function gastosDestaque(){
+  const pinta = d => {
+    const box = document.getElementById('gasHome'); if (!box || !d || !d.anos) return;
+    const fimAno = d.ate.slice(5) === '12-31', ultimo = d.ate.slice(0, 4);
+    const ano = fimAno ? ultimo : String(+ultimo - 1); const x = d.anos[ano]; if (!x) return;
+    const bi = v => 'R$ ' + (v / 1e9).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' bi';
+    const areas = (x[3] || []).slice(0, 2).map(([s, v]) => `${esc(s)} (${bi(v)})`);
+    box.innerHTML = `<p class="note" id="h-gah">Gastos da Prefeitura em ${ano}</p>
+      <p class="eme-big"><strong>${bi(x[0])}</strong> pagos em ${ano}</p>
+      <p class="lede" style="margin:0 0 1rem">${num(x[1])} pagamentos a ${num(x[2])} empresas e entidades.${areas.length ? ` As áreas que mais receberam: ${areas.join(' e ')}.` : ''}</p>
+      <a class="btn" href="#gastos">Ver os gastos</a>`;
+    box.hidden = false;
+  };
+  if (GAS_INICIO) return pinta(GAS_INICIO);
+  fetch('gastos/inicio.json').then(r => r.ok ? r.json() : null).then(d => { GAS_INICIO = d; pinta(d); }).catch(() => {});
 }
 const ICO_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
 const ICO_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>';
@@ -3701,13 +3787,14 @@ const viewGastos = (() => {
   const reinicia = () => { T.lim = 200; T.pag = 0; };
   const cheia = () => { const s = document.getElementById('gquem'); return !!s && s.classList.contains('g-cheia'); };
 
+  // ignora: um filtro de coluna para deixar de fora, ou 'tabela' para usar só os filtros da página (ano, ícones, barras e busca)
   function fornFiltrados(ignora){
-    const M = new Map();
+    const M = new Map(), semT = ignora === 'tabela';
     for (const a of anosPedidos()) for (const [, m, s, g, l, c, v, n, d1, d2] of (GS.forn[a] ? GS.forn[a].forn : [])) {
       if (G.s !== null && s !== G.s) continue; if (G.g !== null && g !== G.g) continue; if (G.l !== null && l !== G.l) continue;
-      const am = a * 100 + m; if (ignora !== 'datas' && ((T.de && am < T.de) || (T.ate && am > T.ate))) continue;
-      if (ignora !== 'areas' && T.areas && !T.areas.has(s)) continue;
-      if (ignora !== 'lics' && T.lics && !T.lics.has(l)) continue;
+      const am = a * 100 + m; if (!semT && ignora !== 'datas' && ((T.de && am < T.de) || (T.ate && am > T.ate))) continue;
+      if (!semT && ignora !== 'areas' && T.areas && !T.areas.has(s)) continue;
+      if (!semT && ignora !== 'lics' && T.lics && !T.lics.has(l)) continue;
       let x = M.get(c); if (!x) M.set(c, x = {c, v: 0, n: 0, areas: new Map(), lics: new Map(), ini: 99999999, data: 0});
       x.v += v; x.n += n; x.ini = Math.min(x.ini, am * 100 + d1); x.data = Math.max(x.data, am * 100 + d2);
       x.areas.set(s, (x.areas.get(s) || 0) + v); x.lics.set(l, (x.lics.get(l) || 0) + v);
@@ -3715,7 +3802,7 @@ const viewGastos = (() => {
     let L = [...M.values()];
     L.forEach(x => { x.i = info(x.c); x.nome = x.i[0]; x.chave = x.nome.replace(/^[^\p{L}]+/u, ''); });
     if (G.q) { const q = semAc(G.q); L = L.filter(x => semAc(x.nome + ' ' + x.c).includes(q)); }
-    const rs = T.res ? palavras(T.res) : [];
+    const rs = T.res && !semT ? palavras(T.res) : [];
     if (rs.length) L = L.filter(x => x.i[1].some(t => casaTodas(rs, t)));
     L.forEach(x => { x.res = (rs.length ? x.i[1].find(t => casaTodas(rs, t)) : x.i[1][0]) || ''; x.area = SEC[maior(x.areas)[0]]; x.lic = LI[maior(x.lics)[0]]; });
     return L;
@@ -3792,7 +3879,8 @@ const viewGastos = (() => {
       || '<tr><td colspan="6">Nada encontrado com esses filtros.</td></tr>';
     tb.querySelectorAll('.g-forn').forEach(b => b.onclick = () => ficha(b.dataset.c));
     const faixa = mostra.length ? `${fmtN(ini + 1)} a ${fmtN(ini + mostra.length)}` : 'nenhum';
-    document.getElementById('gtabnota').textContent = `${fmtN(L.length)} fornecedores · ${moeda(tot)} · mostrando ${faixa}. Só compras, serviços, obras e repasses: salários e dívida não têm nome de quem recebe.` +
+    painelTabela(L, tot);
+    document.getElementById('gtabnota').textContent = `Mostrando ${faixa}. Só compras, serviços, obras e repasses: salários e dívida não têm nome de quem recebe.` +
       (G.o !== null ? ' O filtro de origem do dinheiro não chega a esta tabela.' : '');
     const m = document.getElementById('gtmais');
     if (cheia()) {
@@ -3812,11 +3900,42 @@ const viewGastos = (() => {
       const s = document.getElementById('gquem'); if (s.getBoundingClientRect().top < 0) s.scrollIntoView(); });
     m.querySelector('#gvertodos').onclick = () => telaCheiaG(true);
   }
+  // mini painel acima da tabela: os números do que está filtrado, comparados com o total da página
+  function painelTabela(L, tot){
+    const el = document.getElementById('gtabpainel'); if (!el) return;
+    const filtrado = COLS.some(c => c[2] && temFiltro(c[2]));
+    const base = filtrado ? fornFiltrados('tabela').reduce((s, x) => s + x.v, 0) : tot;
+    const pags = L.reduce((s, x) => s + x.n, 0), top = L.reduce((m, x) => !m || x.v > m.v ? x : m, null);
+    const ini = L.reduce((m, x) => Math.min(m, x.ini), 99999999), fim = L.reduce((m, x) => Math.max(m, x.data), 0);
+    const tile = (rot, n, sub) => `<div class="g-ptile"><div class="g-l">${rot}</div><div class="g-pn">${n}</div>${sub ? `<div class="g-ps">${sub}</div>` : ''}</div>`;
+    el.classList.toggle('g-filtrado', filtrado);
+    el.innerHTML = `<p class="g-ptit">${filtrado ? 'Com os filtros da tabela' : 'Com os filtros da página'}</p>` +
+      tile('Total pago', moeda(tot), filtrado ? `${pct(tot, base)} de ${moeda(base)}` : '') +
+      tile('Fornecedores', fmtN(L.length), '') +
+      tile('Pagamentos', fmtN(pags), L.length ? `média de ${moeda(tot / Math.max(1, pags))}` : '') +
+      tile('Quem mais recebeu', top ? `<button type="button" class="g-forn" data-c="${esc(top.c)}">${esc(top.nome)}</button>` : '–', top ? `${moeda(top.v)} · ${pct(top.v, tot)}` : '') +
+      tile('Período dos pagamentos', L.length ? (ini === fim ? fmtDia(fim) : `${fmtDia(ini)}<br>a ${fmtDia(fim)}`) : '–', '');
+    el.querySelectorAll('.g-forn').forEach(b => b.onclick = () => ficha(b.dataset.c));
+  }
+  // os 10 que mais receberam, somando por CNPJ, com os filtros da página
+  function desenhaRanking(){
+    const el = document.getElementById('granking'); if (!el) return;
+    if (anosPedidos().some(a => !GS.forn[a])) { el.innerHTML = '<p class="note">Carregando os fornecedores…</p>'; return; }
+    const L = fornFiltrados('tabela').sort((a, b) => b.v - a.v), tot = L.reduce((s, x) => s + x.v, 0), T10 = L.slice(0, 10);
+    if (!T10.length) { el.innerHTML = '<p class="note">Nenhum fornecedor com esses filtros.</p>'; return; }
+    const s10 = T10.reduce((s, x) => s + x.v, 0), max = T10[0].v;
+    el.innerHTML = `<ol class="g-rank">${T10.map((x, i) => `<li><span class="g-pos" aria-hidden="true">${i + 1}</span>
+        <div class="g-rnome"><button type="button" class="g-forn" data-c="${esc(x.c)}">${esc(x.nome)}</button><div class="g-cnpj">${esc(x.c)} · ${esc(x.area)}${x.areas.size > 1 ? ` e mais ${x.areas.size - 1}` : ''}</div></div>
+        <span class="g-trilho" aria-hidden="true"><span class="g-enc" style="width:${100 * x.v / max}%"></span></span>
+        <span class="g-v">${moeda(x.v)}<br><small class="note">${pct(x.v, tot)}</small></span></li>`).join('')}</ol>
+      <p class="note">Juntos, os 10 receberam <strong>${moeda(s10)}</strong>, ${pct(s10, tot)} dos ${moeda(tot)} pagos a ${fmtN(L.length)} fornecedores${G.ano === 'todos' ? ` de ${ANOSG[0]} a ${ultimoAno()}` : ` em ${G.ano}`}. Clique no nome para ver todos os pagamentos.</p>`;
+    el.querySelectorAll('.g-forn').forEach(b => b.onclick = () => ficha(b.dataset.c));
+  }
   function desenhaTabela(){
     const sel = document.getElementById('gtano');
     sel.innerHTML = [['todos', 'Todos'], ...ANOSG.map(a => [a, a])].map(([k, t]) => `<option value="${k}"${G.ano === k ? ' selected' : ''}>${t}</option>`).join('');
-    cabecalho(); marcaFunil(); desenhaCorpo();
-    carregaForn().then(() => { if (document.getElementById('gtab')) { cabecalho(); desenhaCorpo(); } })
+    cabecalho(); marcaFunil(); desenhaCorpo(); desenhaRanking();
+    carregaForn().then(() => { if (document.getElementById('gtab')) { cabecalho(); desenhaCorpo(); desenhaRanking(); } })
       .catch(() => { const tb = document.querySelector('#gtab tbody'); if (tb) tb.innerHTML = '<tr><td colspan="6"><p class="g-aviso">Não deu para carregar a lista de fornecedores. Tente recarregar a página.</p></td></tr>'; });
   }
   // tela cheia: a seção ocupa a janela toda (funciona também dentro do iframe do Wix)
@@ -3894,7 +4013,8 @@ const viewGastos = (() => {
   function monta(){
     app.innerHTML = `<h1>Gastos da Prefeitura</h1>
     <p class="lede">Quanto a Prefeitura de Campinas pagou, para quem e por quê. Clique em qualquer área, tipo de gasto ou forma de contratação para filtrar a página inteira.</p>
-    <div class="g-barra" role="region" aria-label="Filtros">
+    <div id="gsentinela" aria-hidden="true"></div>
+    <div class="g-barra" id="gbarra" role="region" aria-label="Filtros">
       <div class="g-linha"><span class="flabel">Ano</span><div class="chips" id="ganos" role="group" aria-label="Ano"></div></div>
       <div class="g-linha" id="gativos" style="margin-top:.45rem" aria-live="polite"></div>
     </div>
@@ -3909,13 +4029,17 @@ const viewGastos = (() => {
     <section class="section g-dois" aria-label="Como foi contratado e de onde veio o dinheiro">
       <div><h2>Como foi contratado</h2><div class="g-barras" id="glic"></div></div>
       <div><h2>De onde veio o dinheiro</h2><div class="g-barras" id="gori"></div></div></section>
+    <section class="section" aria-labelledby="gh-rk"><h2 id="gh-rk">Os 10 que mais receberam</h2>
+      <p class="note" style="margin-top:-.5rem">Soma de tudo o que cada empresa ou entidade recebeu (pelo CNPJ), com o ano e os filtros escolhidos acima.</p>
+      <div id="granking"></div></section>
     <section class="section" id="gquem" aria-labelledby="gh-qr"><h2 id="gh-qr">Quem recebeu e por quê</h2>
       <div class="g-ferr">
         <input type="search" id="gbusca" value="${esc(G.q)}" placeholder="Busque a empresa pelo nome ou CNPJ" aria-label="Buscar quem recebeu pelo nome ou CNPJ">
         <label class="note">Ano <select class="g-sel" id="gtano" aria-label="Ano da tabela"></select></label>
         <span class="g-direita"><button type="button" class="btn sm ghost" id="gtlimpa" hidden>Limpar filtros da tabela</button><button type="button" class="btn sm ghost" id="gtcheia" aria-pressed="false">Tela cheia</button></span>
       </div>
-      <p class="note" id="gtabnota" aria-live="polite" style="margin:.6rem 0 0"></p>
+      <div class="g-painel" id="gtabpainel" aria-live="polite"></div>
+      <p class="note" id="gtabnota" style="margin:.5rem 0 0;font-size:.85rem"></p>
       <table class="g-tab" id="gtab"><thead><tr></tr></thead><tbody></tbody></table>
       <div class="g-mais" id="gtmais"></div>
       <p class="note">Clique no título de uma coluna para ordenar e clique de novo para inverter. O funil ao lado do título filtra a coluna. Clique no nome para ver todos os pagamentos de quem recebeu.</p></section>
@@ -3924,10 +4048,19 @@ const viewGastos = (() => {
       <p>Quando dá, cada pagamento é ligado à planilha de contratos publicada pela Prefeitura (2021 em diante), pelo número do processo e pelo CNPJ. O resumo do que foi comprado vem do contrato ou, se ele for vago, da descrição do Portal. Nomes de áreas, grupos de gasto e origem do dinheiro foram organizados pelo Xereta a partir dos códigos oficiais.</p>
       <p><strong>Contrato não é pagamento:</strong> o contrato é o valor combinado, muitas vezes para vários anos. <strong>Pagamento sem contrato na planilha não é irregular por si só:</strong> pode ser tarifa de luz e água, precatório, repasse à previdência, contrato anterior a 2021 ou de um órgão que não publica na planilha.</p>
       <p>Parte do que é pago num ano pode ser de compromissos do ano anterior (os “restos a pagar”). Por isso estes totais não batem exatamente com os da aba <a href="#orcamento">Orçamento</a>, que mostra a despesa liquidada no ano.</p>`)}`;
-    document.getElementById('gbusca').addEventListener('input', e => { clearTimeout(monta.t); monta.t = setTimeout(() => { G.q = e.target.value.trim(); reinicia(); desenhaAtivos(); desenhaCorpo(); }, 200); });
+    document.getElementById('gbusca').addEventListener('input', e => { clearTimeout(monta.t); monta.t = setTimeout(() => { G.q = e.target.value.trim(); reinicia(); desenhaAtivos(); desenhaCorpo(); desenhaRanking(); }, 200); });
     document.getElementById('gtano').onchange = e => mudaAno(e.target.value === 'todos' ? 'todos' : +e.target.value);
     document.getElementById('gtlimpa').onclick = () => { T.res = ''; T.areas = T.lics = null; T.de = T.ate = 0; T.aberto = null; reinicia(); cabecalho(); marcaFunil(); desenhaCorpo(); };
     document.getElementById('gtcheia').onclick = () => telaCheiaG(!cheia());
+    // a barra de ano e filtros vira uma caixa flutuante quando a página rola e ela gruda no alto
+    if (GS.io) GS.io.disconnect();
+    if ('IntersectionObserver' in window) {
+      const bar = document.getElementById('gbarra');
+      // a barra gruda logo abaixo do topo do site (que também fica preso no alto); a caixa aparece quando ela gruda
+      const topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-h')) || 0;
+      GS.io = new IntersectionObserver(([e]) => bar.classList.toggle('g-flutua', !e.isIntersecting && e.boundingClientRect.top < topo + 10), {rootMargin: `-${Math.round(topo + 10)}px 0px 0px 0px`});
+      GS.io.observe(document.getElementById('gsentinela'));
+    }
     tudo();
   }
 
@@ -3947,6 +4080,11 @@ const viewGastos = (() => {
 })();
 // a aba Gastos só existe na legislatura atual (os dados são da Prefeitura de hoje, não da legislatura)
 if (LEG.atual === false) document.getElementById('tabGas')?.setAttribute('hidden', '');
+// grupo do menu sem nenhum item visível (ex.: Prefeitura numa legislatura antiga): esconde o título também
+document.querySelectorAll('nav.tabs .mgrupo[class*="mg-"]:not(.mg-mais)').forEach(t => {
+  const g = t.classList.contains('mg-cam') ? 'cam' : 'pref';
+  t.hidden = !document.querySelector(`nav.tabs a[data-g="${g}"]:not([hidden])`);
+});
 const VIEWS = {eleicao:[viewEleicao,'Votos de 2024','eleicao'], inicio:[viewInicio,'Início','inicio'], votacoes:[viewVotacoes,'Votações','votacoes'], busca:[viewBusca,'Todas as votações','votacoes'], afinidade:[viewAfinidade,'Afinidade de votação','afinidade'], projetos:[viewProjetos,'Projetos','projetos'], presenca:[viewPresenca,'Presença','presenca'], comissoes:[viewComissoes,'Comissões','comissoes'], vereadores:[viewVereadores,'Vereadores','vereadores'], orcamento:[viewOrcamento,'Orçamento','orcamento'], ...(LEG.atual === false ? {} : {gastos:[viewGastos,'Gastos da Prefeitura','gastos']}), emendas:[viewEmendas,'Emendas','emendas'], sobre:[viewSobre,'Sobre os dados','sobre']};
 function rota(){
   if (typeof limpaMapasE === 'function') limpaMapasE();
