@@ -18,6 +18,11 @@ modelo.html  ──(troca __DATA__ por um JSON com todos os dados)──►  ind
 - **`modelo.html`** é a fonte de verdade da interface: HTML + CSS + JS num arquivo só (~3.500 linhas). **Toda mudança visual ou de comportamento é feita aqui.**
 - **`index.html`** (legislatura atual) e **`leg-N.html`** (legislaturas anteriores) são **gerados**. Nunca edite esses arquivos à mão: são enormes (4 MB, com fotos em base64) e o robô sobrescreve tudo.
 - Os dados ficam em `<script type="application/json" id="data">` e são lidos com `JSON.parse` em `const D`. No JSON, `</` vira `<\/`.
+- **Exceção: a aba Gastos.** Os dados dela não entram no `index.html`. O `gastos.py` gera a pasta `gastos/`, e o `modelo.html` lê esses arquivos com `fetch` quando alguém abre `#gastos`.
+
+```
+gastos/brutos/pagamentos-AAAA.csv.gz  ──gastos.py──►  gastos/resumo.json, gastos/forn-AAAA.json, gastos/pag/AAAA/XX.json
+```
 
 ## Arquivos
 
@@ -31,6 +36,10 @@ modelo.html  ──(troca __DATA__ por um JSON com todos os dados)──►  ind
 | `legislaturas.json` | Lista do seletor de legislaturas (`n`, `periodo`, `url`). Atualizar ao adicionar uma legislatura |
 | `orcamento/AAAA.xls` | RREO do 6º bimestre da Prefeitura (Siconfi), um por ano. Alimenta a aba Orçamento |
 | `eleicao/votos-AAAA.csv`, `eleicao/locais-AAAA.csv` | Votos por local (TSE) e coordenadas. Alimentam a aba "Votos de 2024" |
+| `gastos.py` | Gera os arquivos da aba Gastos a partir de `gastos/brutos/` |
+| `gastos/brutos/pagamentos-AAAA.csv.gz` | Pagamentos da Prefeitura do Portal da Transparência (fase pagamento, desde 2020), um por ano, já ligados à planilha de contratos. Comprimidos: o CSV inteiro tem 480 MB |
+| `gastos/resumo.json`, `gastos/forn-AAAA.json`, `gastos/pag/AAAA/XX.json` | Gerados pelo `gastos.py` (não editar). Totais, fornecedores por ano e cada pagamento, separados pelos 2 primeiros dígitos do CNPJ |
+| `Contratos Prefeitura/` | Pasta de trabalho local (planilhas de contratos, CSV completo). Fica fora do Git (`.gitignore`) |
 | `logo.png`, `favicon.png`, `apple-touch-icon.png` | Imagens |
 | `.github/workflows/main.yml` | Atualização automática: todo dia às 6h e 20h (Brasília), roda `coletar.py` e `--refazer-legs` e faz commit como `robo-xereta` |
 | `.github/workflows/legislatura.yml` | Manual: coleta uma legislatura anterior (`--leg N`) |
@@ -44,7 +53,11 @@ python coletar.py                      # coleta tudo na API e gera index.html (d
 python coletar.py --bruto coleta.json  # gera index.html a partir de uma coleta salva, sem acessar a API
 python coletar.py --refazer-legs       # refaz leg-N.html com o modelo.html atual, a partir de leg-N.json.gz
 python coletar.py --leg 18             # coleta uma legislatura anterior
+python gastos.py --importar "Contratos Prefeitura\pagamentos-2020-2026.csv"  # divide os pagamentos por ano em gastos/brutos/ e gera gastos/
+python gastos.py                       # só refaz gastos/ a partir de gastos/brutos/
 ```
+
+A aba Gastos **não é atualizada pelo robô**: quando houver pagamentos novos, monte o CSV completo (mesmas colunas), rode `gastos.py --importar` e faça commit de `gastos/`. Os arquivos só são regravados quando o conteúdo muda, então os anos fechados não mexem no histórico.
 
 Para testar uma mudança no `modelo.html` sem coletar de novo: `python coletar.py --refazer-legs` (gera `leg-18.html`) ou, se houver um `coleta.json` local, `--bruto coleta.json`. Depois abra o HTML gerado no navegador. Abrindo direto do disco (`file:`), o `fetch('legislaturas.json')` falha e o seletor de legislatura não aparece; para ver tudo, sirva a pasta com `python -m http.server`.
 
@@ -56,6 +69,7 @@ Neste computador o `git` não está no PATH do PowerShell.
 - **SAPL** (`https://sapl.campinas.sp.leg.br/api`): parlamentares, partidos, filiações, mandatos, sessões, pauta, votações, votos, presença, comissões, reuniões, relatorias, matérias. Listas sempre com `o=id` (sem isso a API repete e pula linhas).
 - **Emendas parlamentares**: planilha do Google em CSV (`EMENDAS_URL`, pode vir de variável de ambiente). Só entram pagamentos com `VL_PAGO > 0`. CPFs são removidos. Se a planilha falhar, reaproveita as emendas do `index.html` publicado.
 - **Orçamento**: RREO do Siconfi em `orcamento/`. IPCA e população em `IPCA_ANO` e `POP_CAMPINAS`. Anos novos são buscados nas APIs do IBGE.
+- **Gastos da Prefeitura**: pagamentos do Portal da Transparência (`portal-transparencia.campinas.sp.gov.br`, Despesas, fase pagamento), baixados mês a mês e ligados à planilha de contratos (processo + CNPJ, depois nº do contrato + CNPJ, depois só o processo). Áreas, grupos de gasto (pela natureza da despesa) e origem do dinheiro (4º dígito da fonte) já vêm classificados no CSV. Nomes de quem recebe aparecem como no Portal, que já mascara os CPFs.
 - **Eleição**: CSVs do TSE em `eleicao/`. O nome do candidato é ligado ao parlamentar pelo nome completo no SAPL (igual, contido ou parecido).
 
 Classificações feitas no Python e que costumam precisar de ajuste:
@@ -67,10 +81,11 @@ Proteção: se a coleta vier com menos de 100 votações ou menos de 20 parlamen
 ## Estrutura do `modelo.html`
 
 - **CSS** no `<head>`: cores como variáveis em `:root`, tema escuro por `prefers-color-scheme` e por `data-theme`, tamanho de texto por `data-texto`. Fontes: Overpass e Jersey 15 (Google Fonts).
-- **Navegação por hash** (SPA): `VIEWS` e `rota()`, perto do fim do script. Rotas: `#inicio`, `#votacoes`, `#busca`, `#afinidade`, `#projetos`, `#emendas`, `#orcamento`, `#presenca`, `#comissoes`, `#vereadores`, `#eleicao`, `#sobre`, mais `#v-ID` (parlamentar), `#s-ID` (sessão) e `#c-ID` (comissão).
+- **Navegação por hash** (SPA): `VIEWS` e `rota()`, perto do fim do script. Rotas: `#inicio`, `#votacoes`, `#busca`, `#afinidade`, `#projetos`, `#emendas`, `#orcamento`, `#gastos`, `#presenca`, `#comissoes`, `#vereadores`, `#eleicao`, `#sobre`, mais `#v-ID` (parlamentar), `#s-ID` (sessão) e `#c-ID` (comissão).
 - Cada seção tem uma função `viewX()` que escreve HTML em `#app` por template string. Use `esc()` para qualquer texto vindo dos dados.
 - Menus: `nav.tabs#menuSec` (topo/lateral) e `nav.botnav` (barra de baixo no celular). As abas Projetos, Emendas, Orçamento e Eleição ficam `hidden` e só aparecem se os dados existirem (`D.PROJ`, `D.EME`, `D.ORC`, `D.ELE`).
-- Legislatura encerrada (`D.LEG.atual === false`): aparece uma faixa de aviso e não há Orçamento, Eleição nem Emendas.
+- Legislatura encerrada (`D.LEG.atual === false`): aparece uma faixa de aviso e não há Orçamento, Gastos, Eleição nem Emendas.
+- A aba Gastos (`viewGastos`) fica toda dentro de uma função própria e usa classes com prefixo `g-`, para não esbarrar nos nomes das outras seções. Abrindo do disco (`file:`), ela não carrega: sirva a pasta com `python -m http.server`.
 - Mapas: Leaflet carregado sob demanda do jsDelivr.
 - Google Analytics (`G-GQW7ZFZRHZ`) só depois do consentimento no aviso. Preferências em `localStorage` (`pa-tema`, `pa-texto`, `xereta-menu`, `xereta-medicao`), sempre com `try/catch`.
 - Há código específico para rodar dentro do iframe do Wix (barra de baixo que acompanha a parte visível).

@@ -1,0 +1,4 @@
+# Pasta de trabalho dos gastos da Prefeitura (CSVs grandes, de até 480 MB). O que vai para o site fica em gastos/.
+Contratos Prefeitura/
+# Coleta bruta gerada a cada execução do coletar.py
+coleta.json

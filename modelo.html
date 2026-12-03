@@ -950,6 +950,102 @@ tr.psel td{background:var(--accent-soft)}
   header.top.aberto nav.tabs{position:fixed;left:0;right:0;bottom:calc(var(--vb,0px) + 66px + env(safe-area-inset-bottom,0px));top:auto;z-index:49;max-height:min(70vh,calc(var(--vh,100vh) - 100px));overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-top:3px solid var(--bd);padding:.6rem 1.25rem .8rem;box-shadow:0 -6px 0 rgba(0,0,0,.08)}
   @supports (height:100dvh){header.top.aberto nav.tabs{max-height:min(70dvh,calc(var(--vh,100dvh) - 100px))}}
 }
+/* ---------- Gastos da Prefeitura (#gastos). Classes com prefixo g- para não esbarrar nas outras seções ---------- */
+.g-barra{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--bd);padding:.6rem 0;margin:1rem 0}
+.g-barra .g-linha{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.g-barra .chip small{font-weight:400}
+.g-ativo{display:inline-flex;align-items:center;gap:.3rem;background:var(--accent-soft);border:2px solid var(--accent);padding:.1rem .5rem;font-size:.85rem;font-weight:700}
+.g-ativo button,.g-limpar{all:unset;cursor:pointer;font-weight:800;padding:0 .2rem}
+.g-limpar{text-decoration:underline;font-size:.85rem;margin-left:.3rem}
+.g-ativo button:focus-visible,.g-limpar:focus-visible,.g-forn:focus-visible,.g-ico:focus-visible,.g-br:focus-visible,.g-ord:focus-visible,.g-fil:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.g-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.g-kpi .g-n{font-family:var(--display);font-size:2.4rem;line-height:1}
+.g-kpi .g-l{color:var(--muted);font-size:.9rem;font-weight:700}
+.g-kpi .g-d{font-size:.9rem;margin-top:.3rem}
+.g-sobe{color:var(--bad-ink)} .g-desce{color:var(--ok-ink)}
+.g-icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.8rem}
+.g-icones.g-grupos{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+.g-ico{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;background:var(--surface);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--sh);padding:.8rem .5rem .7rem;position:relative}
+.g-ico svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.g-ico .g-nm{font-size:.85rem;font-weight:700;line-height:1.2;min-height:2.1em}
+.g-ico .g-vl{font-family:var(--display);font-size:1.45rem;line-height:1}
+.g-ico .g-pc{font-size:.78rem;color:var(--muted)}
+.g-ico .g-fat{position:absolute;left:0;bottom:0;height:5px;background:var(--p2)}
+.g-ico[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none;transform:translate(3px,3px)}
+.g-ico[aria-pressed="true"] .g-pc{color:inherit}
+.g-ico.g-apagado{opacity:.45}
+.g-barras{display:grid;gap:.45rem}
+.g-br{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(8rem,13rem) 1fr 6.5rem;gap:.6rem;align-items:center;font-size:.92rem}
+.g-br .g-t{font-weight:700;line-height:1.2}
+.g-br .g-t small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.g-br .g-trilho{height:1.3rem;border:2px solid var(--bd);background:var(--soft)}
+.g-br .g-enc{display:block;height:100%;background:var(--p1)}
+.g-br .g-v{text-align:right;font-weight:800}
+.g-br[aria-pressed="true"] .g-t{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--p2)}
+.g-br[aria-pressed="true"] .g-enc{background:var(--p2)}
+.g-dois{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.g-cols{display:flex;align-items:flex-end;gap:3px;height:220px;border-bottom:2px solid var(--bd);padding-top:1rem}
+.g-col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.g-col .g-b{border:2px solid var(--bd);border-bottom:0;background:var(--p1)}
+.g-col .g-g{position:absolute;left:15%;right:15%;border-top:3px dotted var(--p2)}
+.g-col:hover .g-b,.g-col:focus .g-b{background:var(--p2)}
+.g-rot{display:flex;gap:3px}.g-rot span{flex:1 1 0;text-align:center;font-size:.75rem;color:var(--muted);font-weight:700}
+.g-leit{min-height:1.6em;font-weight:700;margin:.3rem 0}
+.g-leg{display:flex;gap:1rem;font-size:.82rem;color:var(--muted);margin-top:.4rem;flex-wrap:wrap}
+.g-leg i{display:inline-block;width:12px;height:12px;border:2px solid var(--bd);vertical-align:-1px;margin-right:.3rem}
+.g-ferr{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.g-ferr input[type=search],.g-sel{font:inherit;font-size:.92rem;border:2px solid var(--bd);box-shadow:2px 2px 0 var(--sh);padding:.4rem .6rem;background:var(--surface);color:var(--ink)}
+.g-ferr input[type=search]{width:min(100%,24rem)}
+.g-ferr .g-direita{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+.g-ferr [hidden]{display:none!important}
+.g-tab{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.6rem}
+.g-tab th{text-align:left;border-bottom:3px solid var(--bd);padding:.4rem;font-size:.8rem;white-space:nowrap}
+.g-tab td{border-bottom:1px solid var(--line);padding:.55rem .4rem;vertical-align:top}
+.g-tab td.g-num{text-align:right;white-space:nowrap;font-weight:800}
+.g-cheia .g-tab th,.g-ficha .g-tab th{position:sticky;top:0;background:var(--bg);z-index:2}
+.g-ficha .g-tab th{background:var(--surface);top:var(--g-topo,0px)}
+.g-forn{all:unset;cursor:pointer;font-weight:800;text-decoration:underline;text-decoration-color:var(--p2);text-decoration-thickness:2px}
+.g-cnpj{color:var(--muted);font-size:.78rem}
+.g-res{font-size:.86rem}
+.g-selo{display:inline-block;font-size:.72rem;font-weight:800;padding:0 .35rem;border:1.5px solid currentColor;margin:.15rem .2rem 0 0;white-space:nowrap;color:var(--accent);text-decoration:none}
+.g-termo{border-bottom:2px dotted var(--muted);cursor:help}
+.g-cab{display:inline-flex;align-items:center;gap:.15rem;position:relative}
+.g-ord{all:unset;cursor:pointer;font-weight:800;padding:.1rem .15rem}
+.g-ord::after{content:"↕";color:var(--muted);margin-left:.25rem;font-size:.85em}
+th[aria-sort="ascending"] .g-ord::after{content:"▲";color:var(--accent)}
+th[aria-sort="descending"] .g-ord::after{content:"▼";color:var(--accent)}
+.g-fil{all:unset;cursor:pointer;border:2px solid var(--bd);width:1.45rem;height:1.45rem;display:inline-grid;place-items:center;background:var(--surface)}
+.g-fil svg{width:13px;height:13px;fill:currentColor}
+.g-fil.g-on{background:var(--accent);color:var(--accent-ink)}
+.g-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;background:var(--surface);border:2px solid var(--bd);box-shadow:4px 4px 0 var(--sh);padding:.6rem .7rem;min-width:15rem;max-height:20rem;overflow:auto;font-weight:400;white-space:normal;text-align:left}
+th:nth-last-child(-n+2) .g-pop{left:auto;right:0}
+.g-pop label{display:flex;gap:.45rem;align-items:flex-start;font-size:.86rem;padding:.12rem 0;cursor:pointer;line-height:1.3}
+.g-pop .g-acoes{display:flex;gap:.8rem;margin:.2rem 0 .35rem;font-size:.82rem}
+.g-pop .g-acoes button{all:unset;cursor:pointer;text-decoration:underline;font-weight:700}
+.g-pop input[type=search],.g-pop .g-sel{width:100%;box-shadow:none}
+.g-mais{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:center;align-items:center;margin:1rem 0}
+.g-mais .btn:disabled{opacity:.4;cursor:default;box-shadow:none;transform:none}
+.g-cheia{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;margin:0!important;padding:1rem clamp(.8rem,3vw,2.5rem) 3rem}
+body.g-travado{overflow:hidden}
+.g-ficha{width:min(72rem,96vw);max-width:none;max-height:92vh;overflow:auto;padding:0 1.3rem 1.2rem;border:3px solid var(--bd);box-shadow:6px 6px 0 var(--sh);background:var(--surface);color:var(--ink)}
+.g-ficha::backdrop{background:rgba(29,24,21,.55)}
+.g-ficha.g-cheia{width:100vw;height:100vh;max-height:none;border:0;box-shadow:none;padding:0 1.3rem 1.2rem}
+.g-fcab{position:sticky;top:0;background:var(--surface);z-index:5;padding:1rem 0 .4rem;border-bottom:2px solid var(--bd);margin-bottom:.6rem}
+.g-fcab .g-botoes{float:right;display:flex;gap:.4rem}
+.g-mini{display:flex;align-items:flex-end;gap:4px;height:90px;margin:.6rem 0 1.8rem;border-bottom:2px solid var(--bd)}
+.g-mini div{flex:1;background:var(--p1);border:2px solid var(--bd);border-bottom:0;position:relative}
+.g-mini div span{position:absolute;bottom:-1.4rem;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
+.g-aviso{background:var(--warn-bg);color:var(--warn-ink);border:2px solid currentColor;padding:.6rem .8rem;font-size:.9rem}
+@media (max-width:640px){
+  .g-barra{position:static}
+  .g-dois{grid-template-columns:1fr}
+  .g-br{grid-template-columns:1fr 5.5rem}.g-br .g-trilho{grid-column:1 / -1;grid-row:2}
+  .g-icones,.g-icones.g-grupos{grid-template-columns:repeat(2,1fr)}
+  .g-ferr .g-direita{margin-left:0}
+  .g-tab thead{display:block}.g-tab thead tr{display:flex;flex-wrap:wrap;gap:.3rem .8rem}.g-tab th{border:0;padding:.2rem 0}
+  .g-tab tbody tr{display:block;border-bottom:2px solid var(--bd);padding:.5rem 0}.g-tab td{display:block;border:0;padding:.1rem 0}.g-tab td.g-num{text-align:left}
+  .g-pop{position:fixed;left:.5rem!important;right:.5rem!important;top:auto;bottom:5rem;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -972,6 +1068,7 @@ tr.psel td{background:var(--accent-soft)}
       <a href="#projetos" data-view="projetos" id="tabProj" hidden>Projetos</a>
       <a href="#emendas" data-view="emendas" id="tabEme" class="nb" hidden>Emendas</a>
       <a href="#orcamento" data-view="orcamento" id="tabOrc" hidden>Orçamento</a>
+      <a href="#gastos" data-view="gastos" id="tabGas">Gastos</a>
       <a href="#presenca" data-view="presenca">Presença</a>
       <a href="#comissoes" data-view="comissoes">Comissões</a>
       <a href="#vereadores" data-view="vereadores" class="nb">Parlamentares</a>
@@ -2672,6 +2769,7 @@ ${PROJ.length ? `  <h2>Como os projetos são separados por área</h2>
     ${EME ? '<li>Emendas parlamentares: <a href="https://emendas.campinas.sp.gov.br" target="_blank" rel="noopener">site de emendas da Prefeitura de Campinas</a>.</li>' : ''}
     ${ELE && LEG.atual !== false ? '<li>Votos da eleição de ' + ELE.ano + ': resultados por local de votação do <a href="https://dadosabertos.tse.jus.br" target="_blank" rel="noopener">TSE</a>; mapa: <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a>.</li>' : ''}
     ${D.ORC ? '<li>Orçamento: RREO publicado pela Prefeitura de Campinas no <a href="https://siconfi.tesouro.gov.br" target="_blank" rel="noopener">Siconfi</a> (Tesouro Nacional); inflação e população: <a href="https://www.ibge.gov.br" target="_blank" rel="noopener">IBGE</a>.</li>' : ''}
+    ${LEG.atual === false ? '' : '<li>Gastos da Prefeitura: pagamentos do <a href="https://portal-transparencia.campinas.sp.gov.br" target="_blank" rel="noopener">Portal da Transparência de Campinas</a> (fase pagamento, desde 2020), ligados à planilha de contratos publicada pela Prefeitura.</li>'}
   </ul>
   <p>Este é um projeto independente e não substitui as informações oficiais da Câmara e da Prefeitura.</p></div>`;
 }
@@ -3429,7 +3527,427 @@ function ligarSecEleicao(v){
     camadaVotos(c, escalaVotos([c]), ECOR[0], 'calor').addTo(m);
   }).catch(() => { el.innerHTML = '<p class="note ecarr">Não foi possível carregar o mapa.</p>'; });
 }
-const VIEWS = {eleicao:[viewEleicao,'Votos de 2024','eleicao'], inicio:[viewInicio,'Início','inicio'], votacoes:[viewVotacoes,'Votações','votacoes'], busca:[viewBusca,'Todas as votações','votacoes'], afinidade:[viewAfinidade,'Afinidade de votação','afinidade'], projetos:[viewProjetos,'Projetos','projetos'], presenca:[viewPresenca,'Presença','presenca'], comissoes:[viewComissoes,'Comissões','comissoes'], vereadores:[viewVereadores,'Vereadores','vereadores'], orcamento:[viewOrcamento,'Orçamento','orcamento'], emendas:[viewEmendas,'Emendas','emendas'], sobre:[viewSobre,'Sobre os dados','sobre']};
+/* ---------- Gastos da Prefeitura (#gastos) ----------
+   Os dados não ficam no index.html: são lidos da pasta gastos/ (gerada pelo gastos.py) quando alguém abre a aba.
+   gastos/resumo.json (totais), gastos/forn-AAAA.json (fornecedores do ano), gastos/pag/AAAA/XX.json (cada pagamento).
+   Tudo fica dentro desta função, para os nomes não se misturarem com os das outras seções. */
+const viewGastos = (() => {
+  const GS = {res: null, forn: {}, carregando: {}};
+  const G = {ano: null, s: null, g: null, l: null, o: null, q: ''};
+  const T = {col: 'v', dir: -1, res: '', areas: null, lics: null, de: 0, ate: 0, lim: 200, pag: 0, tam: 25, aberto: null};
+  const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  let SEC, GR, LI, OR, NAT, cubo, ANOSG;
+  const json = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(u + ': ' + r.status)));
+  const semAc = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const moeda = v => { const a = Math.abs(v);
+    if (a >= 1e9) return 'R$ ' + (v / 1e9).toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' bi';
+    if (a >= 1e6) return 'R$ ' + (v / 1e6).toLocaleString('pt-BR', {maximumFractionDigits: a >= 1e8 ? 0 : 1}) + ' mi';
+    if (a >= 1e3) return 'R$ ' + Math.round(v / 1e3).toLocaleString('pt-BR') + ' mil';
+    return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); };
+  const pct = (a, b) => b ? (100 * a / b).toLocaleString('pt-BR', {maximumFractionDigits: a / b < .1 ? 1 : 0}) + '%' : '–';
+  const fmtN = n => n.toLocaleString('pt-BR');
+  const fmtDia = n => `${String(n % 100).padStart(2, '0')}/${String(Math.floor(n / 100) % 100).padStart(2, '0')}/${Math.floor(n / 10000)}`;
+  const fmtMes = n => MESES[n % 100 - 1] + '/' + Math.floor(n / 100);
+  const cmpTxt = new Intl.Collator('pt-BR', {sensitivity: 'base'}).compare;
+  const ultimoAno = () => ANOSG[ANOSG.length - 1];
+  const parcial = a => a === ultimoAno() && GS.res.ate.slice(5) !== '12-31';
+
+  const IC = {
+   'Saúde':'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+   'Educação':'M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z',
+   'Encargos gerais do município':'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+   'Previdência (Camprev)':'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
+   'Serviços Públicos':'M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+   'Assistência Social':'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+   'Transportes':'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',
+   'Câmara Municipal':'M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18',
+   'Infraestrutura':'M9 4h6l4 16H5zM7.5 11h9M6.5 15h11',
+   'Finanças':'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v10M15 9.5c0-1-1.3-1.5-3-1.5s-3 .7-3 1.7 1.2 1.6 3 1.8 3 .8 3 1.8-1.3 1.7-3 1.7-3-.5-3-1.5',
+   'Segurança Pública':'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+   'Cultura e Turismo':'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+   'Justiça':'M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z',
+   'Chefia de Gabinete':'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+   'Urbanismo / Planejamento':'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+   'Gestão e Desenv. de Pessoas':'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.8-1.6-5-4-5.6',
+   'Habitação':'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+   'Esportes e Lazer':'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+   'Verde / Clima / Meio Ambiente':'M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7',
+   'Administração':'M8 3h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h4',
+   'Comunicação':'M3 10v4h4l8 5V5L7 10zM18 9a4 4 0 0 1 0 6',
+   'Desenvolvimento Econômico':'M4 20h16M6 16l4-5 3 3 5-7M15 7h3v3',
+   'Trabalho e Renda':'M4 20l8-8M14 4l6 6-3 3-6-6z',
+   'Gestão e Controle':'M10 4a6 6 0 1 0 0 12a6 6 0 1 0 0-12M15 15l5 5',
+   'Ouvidoria':'M4 5h16v11H9l-5 4z',
+   'Pessoal e encargos':'M9 11a3 3 0 1 0 0-6a3 3 0 1 0 0 6M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M21 20c0-2.8-1.6-5-4-5.6',
+   'Compras, serviços e obras':'M3 4h3l2 11h11l2-8H7M9 20h.01M18 20h.01',
+   'Repasses e parcerias':'M4 8h13l-3-3M20 16H7l3 3',
+   'Dívida':'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+   'Outros':'M6 12h.01M12 12h.01M18 12h.01'};
+  const icone = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n] || 'M6 6h12v12H6z'}"/></svg>`;
+  const EXPL_G = {'Pessoal e encargos':'Salários, 13º, férias e contribuições dos servidores',
+   'Compras, serviços e obras':'Material, serviços terceirizados, obras e equipamentos',
+   'Repasses e parcerias':'Dinheiro para entidades, convênios e parcerias',
+   'Dívida':'Juros e parcelas de empréstimos', 'Outros':'Indenizações, auxílios e demais'};
+  const EXPL_L = {'Pregão':'Disputa de preço, geralmente pela internet. Ganha o menor preço.',
+   'Não se aplica':'Gasto sem licitação por natureza: salários, tarifas, impostos, precatórios.',
+   'Convênio / parceria':'Acordo com entidade ou outro governo, sem disputa de preço.',
+   'Dispensa':'Compra sem licitação permitida por lei: valores baixos ou emergência.',
+   'Concorrência e outras licitações':'Licitação completa, usada em obras e contratos grandes.',
+   'Inexigibilidade':'Sem licitação porque não há como competir: fornecedor único ou artista, por exemplo.',
+   'Compra direta (outra)':'Outras compras sem licitação.',
+   'Adesão a ata de outro órgão':'A Prefeitura aproveita uma licitação feita por outro governo.',
+   'Outros':'Casos que o Portal não classifica.'};
+  const EXPL_O = {'Próprios':'Impostos e taxas da própria cidade (IPTU, ISS) e repasses livres',
+   'Previdência':'Contribuições e fundos da previdência dos servidores',
+   'Estado':'Dinheiro do Governo de SP com destino certo', 'União':'Dinheiro do Governo Federal com destino certo (SUS, FUNDEB…)',
+   'Empréstimos':'Dinheiro emprestado por bancos para obras', 'Emendas':'Emendas de deputados, senadores e parlamentares',
+   'Fundos':'Fundos especiais com destino certo', 'Outros':''};
+
+  /* ----- carregamento ----- */
+  const anosPedidos = () => G.ano === 'todos' ? ANOSG : [G.ano];
+  function carregaForn(){
+    return Promise.all(anosPedidos().map(a => GS.forn[a] || GS.carregando[a] || (GS.carregando[a] = json(`gastos/forn-${a}.json`).then(d => {
+      d.forn.forEach(f => f.unshift(a)); GS.forn[a] = d; delete GS.carregando[a]; return d; }).catch(e => { delete GS.carregando[a]; throw e; }))));
+  }
+  // fornecedor: nome, resumos e PDF (do ano escolhido; em "Todos", do ano mais recente em que aparece)
+  function info(c){
+    for (const a of (G.ano === 'todos' ? ANOSG.slice().reverse() : [G.ano])) { const i = GS.forn[a] && GS.forn[a].info[c]; if (i) return i; }
+    return ['', [], ''];
+  }
+
+  /* ----- somas do quadro geral ----- */
+  function linhas(ignora = []){
+    return cubo.filter(r => (ignora.includes('a') || G.ano === 'todos' || r[0] === G.ano)
+      && (ignora.includes('s') || G.s === null || r[2] === G.s) && (ignora.includes('g') || G.g === null || r[3] === G.g)
+      && (ignora.includes('l') || G.l === null || r[4] === G.l) && (ignora.includes('o') || G.o === null || r[5] === G.o)); }
+  const somaPor = (L, i) => { const m = new Map(); L.forEach(r => m.set(r[i], (m.get(r[i]) || 0) + r[6])); return [...m].sort((x, y) => y[1] - x[1]); };
+  const total = L => L.reduce((s, r) => s + r[6], 0);
+
+  function desenhaAnos(){
+    const el = document.getElementById('ganos');
+    el.innerHTML = [['todos', 'Todos'], ...ANOSG.map(a => [a, String(a)])].map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${G.ano === k}">${t}${parcial(k) ? ` <small>(até ${GS.res.ate.slice(8)}/${GS.res.ate.slice(5, 7)})</small>` : ''}</button>`).join('');
+    el.querySelectorAll('.chip').forEach(b => b.onclick = () => mudaAno(b.dataset.k === 'todos' ? 'todos' : +b.dataset.k));
+  }
+  function mudaAno(a){ G.ano = a; T.de = T.ate = 0; reinicia(); tudo(); }
+  function desenhaAtivos(){
+    const A = [];
+    if (G.s !== null) A.push(['s', 'Área: ' + SEC[G.s]]); if (G.g !== null) A.push(['g', 'Tipo: ' + GR[G.g]]);
+    if (G.l !== null) A.push(['l', 'Contratação: ' + LI[G.l]]); if (G.o !== null) A.push(['o', 'Origem: ' + OR[G.o]]);
+    if (G.q) A.push(['q', 'Busca: “' + G.q + '”']);
+    const el = document.getElementById('gativos');
+    el.innerHTML = A.length ? `<span class="flabel">Filtros</span>${A.map(([k, t]) => `<span class="g-ativo">${esc(t)}<button type="button" data-k="${k}" aria-label="Tirar filtro ${esc(t)}">×</button></span>`).join('')}<button type="button" class="g-limpar" id="glimpar">Limpar tudo</button>`
+      : '<span class="note">Nenhum filtro. Clique nos ícones e nas barras abaixo para filtrar.</span>';
+    el.querySelectorAll('.g-ativo button').forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'q') { G.q = ''; document.getElementById('gbusca').value = ''; } else G[k] = null; reinicia(); tudo(); });
+    const l = document.getElementById('glimpar'); if (l) l.onclick = () => { G.s = G.g = G.l = G.o = null; G.q = ''; document.getElementById('gbusca').value = ''; reinicia(); tudo(); };
+  }
+  function desenhaKpis(){
+    const t = total(linhas());
+    let comp = '';
+    if (G.ano !== 'todos' && G.ano > ANOSG[0]) {
+      // ano incompleto: compara com o mesmo período do ano anterior
+      const mesMax = parcial(G.ano) ? +GS.res.ate.slice(5, 7) : 12;
+      const ant = cubo.filter(r => r[0] === G.ano - 1 && r[1] <= mesMax && (G.s === null || r[2] === G.s) && (G.g === null || r[3] === G.g) && (G.l === null || r[4] === G.l) && (G.o === null || r[5] === G.o));
+      const ta = total(ant), d = t - ta;
+      if (ta) comp = `<div class="g-d ${d > 0 ? 'g-sobe' : 'g-desce'}">${d > 0 ? '▲' : '▼'} ${pct(Math.abs(d), ta)} ${d > 0 ? 'a mais' : 'a menos'} que em ${G.ano - 1}${parcial(G.ano) ? ` (jan–${MESES[mesMax - 1]})` : ''}</div>`;
+    }
+    const porS = somaPor(linhas(), 2), porM = somaPor(linhas(), G.ano === 'todos' ? 0 : 1);
+    document.getElementById('gkpis').innerHTML = `
+      <div class="card g-kpi"><div class="g-l">Total pago · ${G.ano === 'todos' ? `${ANOSG[0]} a ${ultimoAno()}` : G.ano}</div><div class="g-n">${moeda(t)}</div>${comp}</div>
+      <div class="card g-kpi"><div class="g-l">Área que mais recebeu</div><div class="g-n" style="font-size:1.9rem">${porS[0] ? esc(SEC[porS[0][0]]) : '–'}</div><div class="g-d">${porS[0] ? moeda(porS[0][1]) + ' · ' + pct(porS[0][1], t) + ' do total' : ''}</div></div>
+      <div class="card g-kpi"><div class="g-l">${G.ano === 'todos' ? 'Ano' : 'Mês'} com mais pagamentos</div><div class="g-n" style="font-size:1.9rem">${porM[0] ? (G.ano === 'todos' ? porM[0][0] : MESES[porM[0][0] - 1] + '/' + G.ano) : '–'}</div><div class="g-d">${porM[0] ? moeda(porM[0][1]) : ''}</div></div>`;
+  }
+  function grade(id, dim, nomes, expl){
+    const L = linhas([dim]), S = somaPor(L, {s: 2, g: 3}[dim]).filter(x => x[1] > 0), t = total(L) || 1;
+    const el = document.getElementById(id);
+    el.innerHTML = S.map(([i, v]) => `<button type="button" class="g-ico${G[dim] !== null && G[dim] !== i ? ' g-apagado' : ''}" data-i="${i}" aria-pressed="${G[dim] === i}"${expl && expl[nomes[i]] ? ` title="${esc(expl[nomes[i]])}"` : ''}>
+        ${icone(nomes[i])}<span class="g-nm">${esc(nomes[i])}</span><span class="g-vl">${moeda(v)}</span><span class="g-pc">${pct(v, t)}</span><span class="g-fat" style="width:${Math.max(2, 100 * v / S[0][1])}%"></span></button>`).join('');
+    el.querySelectorAll('.g-ico').forEach(b => b.onclick = () => { const i = +b.dataset.i; G[dim] = G[dim] === i ? null : i; reinicia(); tudo(); });
+  }
+  function lista(id, dim, nomes, expl){
+    const L = linhas([dim]), S = somaPor(L, {l: 4, o: 5}[dim]).filter(x => x[1] > 0), max = S[0] ? S[0][1] : 1, t = total(L) || 1;
+    const el = document.getElementById(id);
+    el.innerHTML = S.map(([i, v]) => `<button type="button" class="g-br" data-i="${i}" aria-pressed="${G[dim] === i}"><span class="g-t">${esc(nomes[i])}<small>${esc(expl[nomes[i]] || '')}</small></span><span class="g-trilho"><span class="g-enc" style="width:${100 * v / max}%"></span></span><span class="g-v">${moeda(v)}<br><small class="note">${pct(v, t)}</small></span></button>`).join('');
+    el.querySelectorAll('.g-br').forEach(b => b.onclick = () => { const i = +b.dataset.i; G[dim] = G[dim] === i ? null : i; reinicia(); tudo(); });
+  }
+  function desenhaTempo(){
+    const L = linhas(['a']), cols = document.getElementById('gcols'), rot = document.getElementById('grot'), leit = document.getElementById('gleit');
+    let S, fantasma = null;
+    if (G.ano === 'todos') S = ANOSG.map(a => [String(a), L.filter(r => r[0] === a).reduce((s, r) => s + r[6], 0), parcial(a) ? ' (incompleto)' : '']);
+    else {
+      S = MESES.map((m, i) => [m, L.filter(r => r[0] === G.ano && r[1] === i + 1).reduce((s, r) => s + r[6], 0), '']);
+      if (G.ano > ANOSG[0]) fantasma = MESES.map((m, i) => L.filter(r => r[0] === G.ano - 1 && r[1] === i + 1).reduce((s, r) => s + r[6], 0));
+    }
+    const max = Math.max(...S.map(s => s[1]), ...(fantasma || [0])) || 1;
+    const txt = (s, i) => `${s[0]}${G.ano === 'todos' ? '' : '/' + G.ano}${s[2]}: ${moeda(s[1])}${fantasma ? ' · em ' + (G.ano - 1) + ': ' + moeda(fantasma[i]) : ''}`;
+    cols.setAttribute('aria-label', 'Pagamentos por ' + (G.ano === 'todos' ? 'ano' : 'mês') + ': ' + S.map(txt).join('; '));
+    cols.innerHTML = S.map((s, i) => `<div class="g-col" tabindex="0" data-i="${i}">${fantasma ? `<span class="g-g" style="bottom:${100 * fantasma[i] / max}%"></span>` : ''}<div class="g-b" style="height:${100 * s[1] / max}%"></div></div>`).join('');
+    rot.innerHTML = S.map(s => `<span>${s[0]}</span>`).join('');
+    const padrao = G.ano === 'todos' ? 'Passe o mouse ou toque numa coluna para ver o valor.' : `Pagamentos de ${G.ano}, mês a mês. Passe o mouse ou toque numa coluna para ver o valor.`;
+    leit.textContent = padrao;
+    cols.querySelectorAll('.g-col').forEach(c => { const i = +c.dataset.i;
+      ['mouseenter', 'focus'].forEach(e => c.addEventListener(e, () => leit.textContent = txt(S[i], i)));
+      ['mouseleave', 'blur'].forEach(e => c.addEventListener(e, () => leit.textContent = padrao)); });
+    document.getElementById('gleg').innerHTML = `<span><i style="background:var(--p1)"></i>${G.ano === 'todos' ? 'Pago no ano' : 'Pago em ' + G.ano}</span>${fantasma ? `<span><i style="border-style:dotted;border-color:var(--p2)"></i>${G.ano - 1}, para comparar</span>` : ''}`;
+  }
+
+  /* ----- Quem recebeu: tabela com ordem e filtros por coluna ----- */
+  const COLS = [['nome', 'Quem recebeu', null], ['res', 'O que é', 'texto'], ['area', 'Área', 'areas'], ['lic', 'Contratação', 'lics'], ['data', 'Data do pagamento', 'datas'], ['v', 'Pago', null]];
+  const FUNIL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14l-5.5 6.5V14l-3-1.5v-4z"/></svg>';
+  const maior = m => [...m].sort((a, b) => b[1] - a[1])[0];
+  const temFiltro = f => f === 'texto' ? !!T.res : f === 'datas' ? !!(T.de || T.ate) : !!T[f];
+  // palavras da busca: começo de palavra, sem acento ("upa" acha "UPA Anchieta", mas não "ocupação")
+  const palavras = q => semAc(q).split(/\s+/).filter(Boolean).map(p => new RegExp('(^|[^a-z0-9])' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  const casaTodas = (rs, t) => { const s = semAc(t); return rs.every(r => r.test(s)); };
+  const reinicia = () => { T.lim = 200; T.pag = 0; };
+  const cheia = () => { const s = document.getElementById('gquem'); return !!s && s.classList.contains('g-cheia'); };
+
+  function fornFiltrados(ignora){
+    const M = new Map();
+    for (const a of anosPedidos()) for (const [, m, s, g, l, c, v, n, d1, d2] of (GS.forn[a] ? GS.forn[a].forn : [])) {
+      if (G.s !== null && s !== G.s) continue; if (G.g !== null && g !== G.g) continue; if (G.l !== null && l !== G.l) continue;
+      const am = a * 100 + m; if (ignora !== 'datas' && ((T.de && am < T.de) || (T.ate && am > T.ate))) continue;
+      if (ignora !== 'areas' && T.areas && !T.areas.has(s)) continue;
+      if (ignora !== 'lics' && T.lics && !T.lics.has(l)) continue;
+      let x = M.get(c); if (!x) M.set(c, x = {c, v: 0, n: 0, areas: new Map(), lics: new Map(), ini: 99999999, data: 0});
+      x.v += v; x.n += n; x.ini = Math.min(x.ini, am * 100 + d1); x.data = Math.max(x.data, am * 100 + d2);
+      x.areas.set(s, (x.areas.get(s) || 0) + v); x.lics.set(l, (x.lics.get(l) || 0) + v);
+    }
+    let L = [...M.values()];
+    L.forEach(x => { x.i = info(x.c); x.nome = x.i[0]; x.chave = x.nome.replace(/^[^\p{L}]+/u, ''); });
+    if (G.q) { const q = semAc(G.q); L = L.filter(x => semAc(x.nome + ' ' + x.c).includes(q)); }
+    const rs = T.res ? palavras(T.res) : [];
+    if (rs.length) L = L.filter(x => x.i[1].some(t => casaTodas(rs, t)));
+    L.forEach(x => { x.res = (rs.length ? x.i[1].find(t => casaTodas(rs, t)) : x.i[1][0]) || ''; x.area = SEC[maior(x.areas)[0]]; x.lic = LI[maior(x.lics)[0]]; });
+    return L;
+  }
+  function ordena(L){
+    const k = T.col === 'nome' ? 'chave' : T.col, d = T.dir;
+    // valor e data: número (data = último pagamento); texto: ordem alfabética, com os vazios sempre no fim
+    return L.sort((x, y) => { if (k === 'v') return (x.v - y.v) * d; if (k === 'data') return (x.data - y.data || x.ini - y.ini) * d;
+      if (!x[k] !== !y[k]) return x[k] ? -1 : 1; return cmpTxt(x[k] || '', y[k] || '') * d || y.v - x.v; });
+  }
+  function cabecalho(){
+    const tr = document.querySelector('#gtab thead tr'); if (!tr) return;
+    tr.innerHTML = COLS.map(([k, t, f]) => `<th scope="col" aria-sort="${T.col === k ? (T.dir > 0 ? 'ascending' : 'descending') : 'none'}"${k === 'v' ? ' style="text-align:right"' : ''}><span class="g-cab">
+        <button type="button" class="g-ord" data-k="${k}">${t}<span class="sr"> (ordenar)</span></button>
+        ${f ? `<button type="button" class="g-fil${temFiltro(f) ? ' g-on' : ''}" data-f="${f}" aria-expanded="${T.aberto === f}" aria-label="Filtrar ${t}${temFiltro(f) ? ' (filtro ligado)' : ''}">${FUNIL}</button>` : ''}
+        ${f && T.aberto === f ? `<div class="g-pop" role="dialog" aria-label="Filtrar ${t}">${popConteudo(f)}</div>` : ''}</span></th>`).join('');
+    tr.querySelectorAll('.g-ord').forEach(b => b.onclick = () => { const k = b.dataset.k;
+      if (T.col === k) T.dir = -T.dir; else { T.col = k; T.dir = k === 'v' || k === 'data' ? -1 : 1; } reinicia(); cabecalho(); desenhaCorpo(); });
+    tr.querySelectorAll('.g-fil').forEach(b => b.onclick = e => { e.stopPropagation(); T.aberto = T.aberto === b.dataset.f ? null : b.dataset.f; cabecalho();
+      const p = tr.querySelector('.g-pop input, .g-pop select'); if (p) p.focus(); });
+    const pop = tr.querySelector('.g-pop'); if (pop) ligaPop(pop, T.aberto);
+  }
+  function popConteudo(f){
+    if (f === 'texto') return `<label style="display:block"><span class="note">Palavras que aparecem em “O que é”</span>
+      <input type="search" id="gpres" value="${esc(T.res)}" placeholder="ex.: merenda, asfalto, UPA"></label><p class="note" style="margin:.3rem 0 0;font-size:.8rem">Com mais de uma palavra, mostra só o que tem todas.</p>`;
+    if (f === 'datas') {
+      const ms = [...new Set(cubo.filter(r => G.ano === 'todos' || r[0] === G.ano).map(r => r[0] * 100 + r[1]))].sort((a, b) => a - b);
+      const sel = (id, v, vazio) => `<select class="g-sel" id="${id}"><option value="0">${vazio}</option>${ms.map(m => `<option value="${m}"${m === v ? ' selected' : ''}>${fmtMes(m)}</option>`).join('')}</select>`;
+      return `<p class="note" style="margin:0 0 .4rem;font-size:.82rem">Mostra só os pagamentos feitos nesse período. O valor “Pago” passa a somar só eles.</p>
+        <label style="display:block">De ${sel('gpde', T.de, 'o começo')}</label><label style="display:block;margin-top:.4rem">Até ${sel('gpate', T.ate, 'o fim')}</label>
+        <div class="g-acoes" style="margin-top:.6rem"><button type="button" data-a="limpa">Tirar o filtro de data</button></div>`;
+    }
+    const nomes = f === 'areas' ? SEC : LI, soma = new Map();
+    fornFiltrados(f).forEach(x => x[f].forEach((v, i) => soma.set(i, (soma.get(i) || 0) + v)));
+    const ops = [...soma].filter(o => o[1] > 0).sort((a, b) => b[1] - a[1]);
+    return `<div class="g-acoes"><button type="button" data-a="todas">Marcar todas</button><button type="button" data-a="nenhuma">Desmarcar todas</button></div>` +
+      ops.map(([i, v]) => `<label><input type="checkbox" value="${i}"${!T[f] || T[f].has(i) ? ' checked' : ''}><span>${esc(nomes[i])} <span class="note" style="font-size:.8rem">${moeda(v)}</span></span></label>`).join('');
+  }
+  function ligaPop(pop, f){
+    pop.addEventListener('click', e => e.stopPropagation());
+    pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); T.aberto = null; cabecalho(); document.querySelector(`#gtab .g-fil[data-f="${f}"]`)?.focus(); } });
+    const atualiza = () => { reinicia(); desenhaCorpo(); marcaFunil(); };
+    if (f === 'texto') { let t; pop.querySelector('input').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { T.res = e.target.value.trim(); atualiza(); }, 250); }); return; }
+    if (f === 'datas') {
+      const de = pop.querySelector('#gpde'), ate = pop.querySelector('#gpate');
+      const aplica = () => { T.de = +de.value; T.ate = +ate.value;
+        if (T.de && T.ate && T.de > T.ate) { [T.de, T.ate] = [T.ate, T.de]; de.value = T.de; ate.value = T.ate; }
+        atualiza(); };
+      de.onchange = ate.onchange = aplica;
+      pop.querySelector('[data-a=limpa]').onclick = () => { de.value = ate.value = '0'; aplica(); };
+      return;
+    }
+    const caixas = [...pop.querySelectorAll('input[type=checkbox]')];
+    const aplica = () => { const sel = new Set(caixas.filter(c => c.checked).map(c => +c.value)); T[f] = sel.size === caixas.length ? null : sel; atualiza(); };
+    caixas.forEach(c => c.onchange = aplica);
+    pop.querySelectorAll('.g-acoes button').forEach(b => b.onclick = () => { caixas.forEach(c => c.checked = b.dataset.a === 'todas'); aplica(); });
+  }
+  function marcaFunil(){
+    document.querySelectorAll('#gtab .g-fil').forEach(b => b.classList.toggle('g-on', temFiltro(b.dataset.f)));
+    const b = document.getElementById('gtlimpa'); if (b) b.hidden = !COLS.some(c => c[2] && temFiltro(c[2]));
+  }
+  function desenhaCorpo(){
+    const tb = document.querySelector('#gtab tbody'); if (!tb) return;
+    if (anosPedidos().some(a => !GS.forn[a])) { tb.innerHTML = '<tr><td colspan="6" class="note">Carregando os fornecedores…</td></tr>'; return; }
+    const L = ordena(fornFiltrados()), tot = L.reduce((s, x) => s + x.v, 0);
+    const paginas = Math.max(1, Math.ceil(L.length / T.tam)); T.pag = Math.min(T.pag, paginas - 1);
+    const ini = cheia() ? 0 : T.pag * T.tam, mostra = cheia() ? L.slice(0, T.lim) : L.slice(ini, ini + T.tam);
+    tb.innerHTML = mostra.map(x => `<tr><td><button type="button" class="g-forn" data-c="${esc(x.c)}">${esc(x.nome)}</button><div class="g-cnpj">${esc(x.c)}</div></td>
+        <td class="g-res">${esc(x.res || '—')}${x.i[2] ? ` <a class="g-selo" href="${esc(x.i[2])}" target="_blank" rel="noopener">PDF do contrato</a>` : ''}</td>
+        <td>${esc(x.area)}${x.areas.size > 1 ? ` <span class="note" title="${esc([...x.areas.keys()].map(s => SEC[s]).join(', '))}">+${x.areas.size - 1}</span>` : ''}</td>
+        <td><span class="g-termo" title="${esc(EXPL_L[x.lic] || '')}">${esc(x.lic)}</span>${x.lics.size > 1 ? ` <span class="note">+${x.lics.size - 1}</span>` : ''}</td>
+        <td style="white-space:nowrap">${x.ini === x.data ? fmtDia(x.data) : `<span class="note">de</span> ${fmtDia(x.ini)}<br><span class="note">a</span> ${fmtDia(x.data)}`}</td>
+        <td class="g-num">${moeda(x.v)}<div class="note" style="font-weight:400;font-size:.8rem">${fmtN(x.n)} pagamento${x.n > 1 ? 's' : ''}</div></td></tr>`).join('')
+      || '<tr><td colspan="6">Nada encontrado com esses filtros.</td></tr>';
+    tb.querySelectorAll('.g-forn').forEach(b => b.onclick = () => ficha(b.dataset.c));
+    const faixa = mostra.length ? `${fmtN(ini + 1)} a ${fmtN(ini + mostra.length)}` : 'nenhum';
+    document.getElementById('gtabnota').textContent = `${fmtN(L.length)} fornecedores · ${moeda(tot)} · mostrando ${faixa}. Só compras, serviços, obras e repasses: salários e dívida não têm nome de quem recebe.` +
+      (G.o !== null ? ' O filtro de origem do dinheiro não chega a esta tabela.' : '');
+    const m = document.getElementById('gtmais');
+    if (cheia()) {
+      const resta = L.length - mostra.length;
+      m.innerHTML = resta > 0 ? `<button type="button" class="btn sm ghost" data-n="200">Mostrar mais ${Math.min(resta, 200)}</button><button type="button" class="btn sm ghost" data-n="all">Mostrar todos (${fmtN(L.length)})</button>` : '';
+      m.querySelectorAll('button').forEach(b => b.onclick = () => { T.lim = b.dataset.n === 'all' ? Infinity : T.lim + 200; desenhaCorpo(); });
+      return;
+    }
+    m.innerHTML = `<label class="note">Mostrar <select class="g-sel" id="gttam" aria-label="Fornecedores por página">${[25, 50, 100].map(n => `<option${n === T.tam ? ' selected' : ''}>${n}</option>`).join('')}</select> por página</label>
+      <nav aria-label="Páginas da tabela" style="display:flex;gap:.5rem;align-items:center">
+        <button type="button" class="btn sm ghost" data-p="${T.pag - 1}"${T.pag === 0 ? ' disabled' : ''}>← Anterior</button>
+        <span class="note" aria-live="polite">Página ${fmtN(T.pag + 1)} de ${fmtN(paginas)}</span>
+        <button type="button" class="btn sm ghost" data-p="${T.pag + 1}"${T.pag >= paginas - 1 ? ' disabled' : ''}>Próxima →</button></nav>
+      <button type="button" class="btn sm" id="gvertodos">Ver todos em tela cheia</button>`;
+    m.querySelector('#gttam').onchange = e => { const primeiro = T.pag * T.tam; T.tam = +e.target.value; T.pag = Math.floor(primeiro / T.tam); desenhaCorpo(); };
+    m.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { T.pag = +b.dataset.p; desenhaCorpo();
+      const s = document.getElementById('gquem'); if (s.getBoundingClientRect().top < 0) s.scrollIntoView(); });
+    m.querySelector('#gvertodos').onclick = () => telaCheiaG(true);
+  }
+  function desenhaTabela(){
+    const sel = document.getElementById('gtano');
+    sel.innerHTML = [['todos', 'Todos'], ...ANOSG.map(a => [a, a])].map(([k, t]) => `<option value="${k}"${G.ano === k ? ' selected' : ''}>${t}</option>`).join('');
+    cabecalho(); marcaFunil(); desenhaCorpo();
+    carregaForn().then(() => { if (document.getElementById('gtab')) { cabecalho(); desenhaCorpo(); } })
+      .catch(() => { const tb = document.querySelector('#gtab tbody'); if (tb) tb.innerHTML = '<tr><td colspan="6"><p class="g-aviso">Não deu para carregar a lista de fornecedores. Tente recarregar a página.</p></td></tr>'; });
+  }
+  // tela cheia: a seção ocupa a janela toda (funciona também dentro do iframe do Wix)
+  function telaCheiaG(on){
+    const s = document.getElementById('gquem'), b = document.getElementById('gtcheia'); if (!s) return;
+    s.classList.toggle('g-cheia', on); document.body.classList.toggle('g-travado', on);
+    b.textContent = on ? 'Sair da tela cheia' : 'Tela cheia'; b.setAttribute('aria-pressed', on);
+    T.lim = 200; desenhaCorpo(); if (on) s.scrollTop = 0; else s.scrollIntoView(); b.focus();
+  }
+
+  /* ----- ficha do fornecedor, com todos os pagamentos ----- */
+  const LOTES = {};
+  const lote = (a, k) => LOTES[a + '/' + k] || (LOTES[a + '/' + k] = fetch(`gastos/pag/${a}/${k}.json`).then(r => r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status)).catch(e => { delete LOTES[a + '/' + k]; throw e; }));
+  const F2 = {ano: 'todos', q: '', col: 'data', dir: -1, lim: 200};
+  function ficha(c){
+    const i = info(c), d = document.getElementById('gficha');
+    Object.assign(F2, {ano: G.ano, q: '', col: 'data', dir: -1, lim: 200});
+    d.classList.remove('g-cheia');
+    d.innerHTML = `<div class="g-fcab"><span class="g-botoes"><button type="button" class="btn sm ghost" id="gfcheia" aria-pressed="false">Tela cheia</button><button type="button" class="btn sm" id="gffecha">Fechar</button></span>
+      <p class="note" style="margin:0">Ficha do fornecedor · ${esc(c)}</p><h2 id="gfnome" style="margin:.15rem 0 0">${esc(i[0])}</h2></div>
+      <div id="gfcorpo"><p class="note">Carregando os pagamentos…</p></div>`;
+    d.querySelector('#gffecha').onclick = () => d.close();
+    d.querySelector('#gfcheia').onclick = e => { const on = d.classList.toggle('g-cheia'); e.target.textContent = on ? 'Sair da tela cheia' : 'Tela cheia'; e.target.setAttribute('aria-pressed', on); };
+    d.showModal(); d.scrollTop = 0;
+    const k = c.replace(/\D/g, '').slice(0, 2) || '00';
+    Promise.all(ANOSG.map(a => lote(a, k))).then(Ls => fichaCorpo(c, i, Ls)).catch(() => {
+      const el = document.getElementById('gfcorpo'); if (el) el.innerHTML = '<p class="g-aviso">Não deu para carregar os pagamentos. Tente de novo daqui a pouco.</p>'; });
+  }
+  function fichaCorpo(c, i, Ls){
+    const el = document.getElementById('gfcorpo'); if (!el) return;
+    const todos = [];
+    Ls.forEach(L => L && L.p.forEach(p => { if (p[0] === c) todos.push({data: p[1], v: p[2], s: p[3], area: SEC[p[3]], lic: LI[p[4]], nat: NAT[p[5]], emp: p[6], txt: L.txt[p[7]], ct: p[8], pdf: p[9] >= 0 ? L.pdf[p[9]] : ''}); }));
+    const porA = new Map(), porS = new Map();
+    todos.forEach(p => { const a = +p.data.slice(0, 4); porA.set(a, (porA.get(a) || 0) + p.v); porS.set(p.s, (porS.get(p.s) || 0) + p.v); });
+    const tot = todos.reduce((s, p) => s + p.v, 0), max = Math.max(1, ...porA.values()), anos = [...porA.keys()].sort();
+    const pdf = i[2] || (todos.find(p => p.pdf) || {}).pdf;
+    el.innerHTML = `<p style="margin:.3rem 0"><strong>Recebeu ${moeda(tot)}</strong> de ${ANOSG[0]} a ${ultimoAno()}, em ${fmtN(todos.length)} pagamentos de compras, serviços, obras e repasses${anos.length ? `. Primeiro pagamento em ${todos.reduce((m, p) => p.data < m ? p.data : m, '9').split('-').reverse().join('/')}` : ''}.
+        ${pdf ? `<a class="g-selo" href="${esc(pdf)}" target="_blank" rel="noopener">PDF do contrato</a>` : ''}</p>
+      <div class="g-mini" role="img" aria-label="Pago por ano: ${ANOSG.map(a => a + ' ' + moeda(porA.get(a) || 0)).join(', ')}">${ANOSG.map(a => `<div style="height:${100 * (porA.get(a) || 0) / max}%" title="${a}: ${moeda(porA.get(a) || 0)}"><span>${String(a).slice(2)}</span></div>`).join('')}</div>
+      <p style="font-size:.92rem"><strong>Áreas que pagaram:</strong> ${[...porS].sort((a, b) => b[1] - a[1]).map(([s, v]) => esc(SEC[s]) + ' (' + moeda(v) + ')').join(' · ')}</p>
+      <h3 style="margin-top:1.2rem">Todos os pagamentos</h3><div id="gfpag"></div>`;
+    if (F2.ano !== 'todos' && !anos.includes(F2.ano)) F2.ano = 'todos';
+    const CP = [['data', 'Data'], ['v', 'Valor'], ['area', 'Área'], ['nat', 'No que foi gasto'], ['txt', 'O que é'], ['emp', 'Empenho e contrato']];
+    const fp = el.querySelector('#gfpag');
+    const desenha = () => {
+      let P = todos.filter(p => F2.ano === 'todos' || +p.data.slice(0, 4) === F2.ano);
+      if (F2.q) { const ps = semAc(F2.q).split(/\s+/).filter(Boolean); P = P.filter(p => { const t = semAc([p.txt, p.nat, p.emp, p.ct, p.area, p.data.split('-').reverse().join('/')].join(' ')); return ps.every(q => t.includes(q)); }); }
+      const k = F2.col, dd = F2.dir; P.sort((x, y) => (k === 'v' ? x.v - y.v : cmpTxt(x[k] || '', y[k] || '')) * dd);
+      const st = P.reduce((s, p) => s + p.v, 0), mostra = P.slice(0, F2.lim);
+      fp.innerHTML = `<div class="g-ferr" style="margin:.4rem 0"><div class="chips" role="group" aria-label="Ano dos pagamentos">${[['todos', 'Todos'], ...anos.map(a => [a, a])].map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${F2.ano === k}">${t}</button>`).join('')}</div>
+          <input type="search" id="gfq" value="${esc(F2.q)}" placeholder="Busque no pagamento: texto, empenho, data" aria-label="Buscar nos pagamentos"></div>
+        <p class="note" aria-live="polite">${fmtN(P.length)} pagamento${P.length === 1 ? '' : 's'} · ${moeda(st)}${P.length > mostra.length ? ` · mostrando ${fmtN(mostra.length)}` : ''}</p>
+        <table class="g-tab"><thead><tr>${CP.map(([k, t]) => `<th scope="col" aria-sort="${F2.col === k ? (F2.dir > 0 ? 'ascending' : 'descending') : 'none'}"${k === 'v' ? ' style="text-align:right"' : ''}><button type="button" class="g-ord" data-k="${k}">${t}</button></th>`).join('')}</tr></thead>
+        <tbody>${mostra.map(p => `<tr><td style="white-space:nowrap">${p.data.split('-').reverse().join('/')}</td><td class="g-num">${p.v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'})}</td>
+          <td>${esc(p.area)}</td><td class="g-res">${esc(p.nat)}</td><td class="g-res">${esc(p.txt || '—')}${p.pdf ? ` <a class="g-selo" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF</a>` : ''}</td>
+          <td class="g-cnpj">${esc(p.emp)}${p.ct ? '<br>Contrato ' + esc(p.ct) : ''}<br>${esc(p.lic)}</td></tr>`).join('') || '<tr><td colspan="6">Nenhum pagamento com esses filtros.</td></tr>'}</tbody></table>
+        ${P.length > mostra.length ? `<div class="g-mais"><button type="button" class="btn sm ghost" data-n="200">Mostrar mais 200</button><button type="button" class="btn sm ghost" data-n="all">Mostrar todos (${fmtN(P.length)})</button></div>` : ''}`;
+      fp.querySelectorAll('.chip').forEach(b => b.onclick = () => { F2.ano = b.dataset.k === 'todos' ? 'todos' : +b.dataset.k; F2.lim = 200; desenha(); });
+      fp.querySelectorAll('.g-ord').forEach(b => b.onclick = () => { const k = b.dataset.k; if (F2.col === k) F2.dir = -F2.dir; else { F2.col = k; F2.dir = k === 'v' || k === 'data' ? -1 : 1; } desenha(); });
+      fp.querySelectorAll('.g-mais .btn').forEach(b => b.onclick = () => { F2.lim = b.dataset.n === 'all' ? Infinity : F2.lim + 200; desenha(); });
+      let t; const q = fp.querySelector('#gfq'); q.oninput = () => { clearTimeout(t); t = setTimeout(() => { F2.q = q.value.trim(); F2.lim = 200; desenha(); const n = fp.querySelector('#gfq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+      const topo = document.querySelector('#gficha .g-fcab'); document.getElementById('gficha').style.setProperty('--g-topo', (topo ? topo.offsetHeight : 0) + 'px');
+    };
+    desenha();
+  }
+
+  function tudo(){ desenhaAnos(); desenhaAtivos(); desenhaKpis(); grade('ggrupos', 'g', GR, EXPL_G); grade('gareas', 's', SEC); desenhaTempo();
+    lista('glic', 'l', LI, EXPL_L); lista('gori', 'o', OR, EXPL_O); desenhaTabela(); }
+
+  // eventos que valem para a página toda (ligados uma vez só)
+  document.addEventListener('click', () => { if (T.aberto && document.getElementById('gtab')) { T.aberto = null; cabecalho(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cheia() && !T.aberto && !document.getElementById('gficha')?.open) telaCheiaG(false); });
+  window.addEventListener('hashchange', () => { document.body.classList.remove('g-travado'); const d = document.getElementById('gficha'); if (d && d.open) d.close(); });
+
+  function monta(){
+    app.innerHTML = `<h1>Gastos da Prefeitura</h1>
+    <p class="lede">Quanto a Prefeitura de Campinas pagou, para quem e por quê. Clique em qualquer área, tipo de gasto ou forma de contratação para filtrar a página inteira.</p>
+    <div class="g-barra" role="region" aria-label="Filtros">
+      <div class="g-linha"><span class="flabel">Ano</span><div class="chips" id="ganos" role="group" aria-label="Ano"></div></div>
+      <div class="g-linha" id="gativos" style="margin-top:.45rem" aria-live="polite"></div>
+    </div>
+    <section aria-labelledby="gh-res"><h2 id="gh-res" class="sr">Resumo</h2><div class="g-kpis" id="gkpis"></div></section>
+    <section class="section" aria-labelledby="gh-gr"><h2 id="gh-gr">Em que tipo de gasto</h2><div class="g-icones g-grupos" id="ggrupos"></div>
+      <p class="note">Salários e dívida aparecem só no total, sem nomes. O nome de quem recebe aparece em compras, serviços, obras e repasses.</p></section>
+    <section class="section" aria-labelledby="gh-ar"><h2 id="gh-ar">Áreas da Prefeitura</h2><div class="g-icones" id="gareas"></div>
+      <p class="note">Fundos e autarquias entram na área que cuidam: o Fundo de Saúde e o Mário Gatti em Saúde, a FUMEC em Educação, a SETEC em Serviços Públicos. A barra laranja embaixo de cada ícone mostra o tamanho em relação à maior área.</p></section>
+    <section class="section" aria-labelledby="gh-tp"><h2 id="gh-tp">Ao longo do tempo</h2>
+      <p class="g-leit" id="gleit" aria-live="polite"></p><div class="g-cols" id="gcols" role="img"></div><div class="g-rot" id="grot" aria-hidden="true"></div><div class="g-leg" id="gleg"></div>
+      <p class="note">Dezembro costuma ser mais alto: é quando se paga o 13º e se fecham as contas do ano.</p></section>
+    <section class="section g-dois" aria-label="Como foi contratado e de onde veio o dinheiro">
+      <div><h2>Como foi contratado</h2><div class="g-barras" id="glic"></div></div>
+      <div><h2>De onde veio o dinheiro</h2><div class="g-barras" id="gori"></div></div></section>
+    <section class="section" id="gquem" aria-labelledby="gh-qr"><h2 id="gh-qr">Quem recebeu e por quê</h2>
+      <div class="g-ferr">
+        <input type="search" id="gbusca" value="${esc(G.q)}" placeholder="Busque a empresa pelo nome ou CNPJ" aria-label="Buscar quem recebeu pelo nome ou CNPJ">
+        <label class="note">Ano <select class="g-sel" id="gtano" aria-label="Ano da tabela"></select></label>
+        <span class="g-direita"><button type="button" class="btn sm ghost" id="gtlimpa" hidden>Limpar filtros da tabela</button><button type="button" class="btn sm ghost" id="gtcheia" aria-pressed="false">Tela cheia</button></span>
+      </div>
+      <p class="note" id="gtabnota" aria-live="polite" style="margin:.6rem 0 0"></p>
+      <table class="g-tab" id="gtab"><thead><tr></tr></thead><tbody></tbody></table>
+      <div class="g-mais" id="gtmais"></div>
+      <p class="note">Clique no título de uma coluna para ordenar e clique de novo para inverter. O funil ao lado do título filtra a coluna. Clique no nome para ver todos os pagamentos de quem recebeu.</p></section>
+    <dialog class="g-ficha" id="gficha" aria-labelledby="gfnome"></dialog>
+    ${comoFunciona(`<p>Os pagamentos vêm do <a href="https://portal-transparencia.campinas.sp.gov.br" target="_blank" rel="noopener">Portal da Transparência da Prefeitura de Campinas</a>, na fase <strong>pagamento</strong>: o dinheiro já saiu da conta da Prefeitura. Antes dela vêm o empenho (a reserva do dinheiro) e a liquidação (a confirmação de que o serviço foi feito ou a compra foi entregue). Os números vão de janeiro de ${ANOSG[0]} a ${GS.res.ate.split('-').reverse().join('/')}.</p>
+      <p>Quando dá, cada pagamento é ligado à planilha de contratos publicada pela Prefeitura (2021 em diante), pelo número do processo e pelo CNPJ. O resumo do que foi comprado vem do contrato ou, se ele for vago, da descrição do Portal. Nomes de áreas, grupos de gasto e origem do dinheiro foram organizados pelo Xereta a partir dos códigos oficiais.</p>
+      <p><strong>Contrato não é pagamento:</strong> o contrato é o valor combinado, muitas vezes para vários anos. <strong>Pagamento sem contrato na planilha não é irregular por si só:</strong> pode ser tarifa de luz e água, precatório, repasse à previdência, contrato anterior a 2021 ou de um órgão que não publica na planilha.</p>
+      <p>Parte do que é pago num ano pode ser de compromissos do ano anterior (os “restos a pagar”). Por isso estes totais não batem exatamente com os da aba <a href="#orcamento">Orçamento</a>, que mostra a despesa liquidada no ano.</p>`)}`;
+    document.getElementById('gbusca').addEventListener('input', e => { clearTimeout(monta.t); monta.t = setTimeout(() => { G.q = e.target.value.trim(); reinicia(); desenhaAtivos(); desenhaCorpo(); }, 200); });
+    document.getElementById('gtano').onchange = e => mudaAno(e.target.value === 'todos' ? 'todos' : +e.target.value);
+    document.getElementById('gtlimpa').onclick = () => { T.res = ''; T.areas = T.lics = null; T.de = T.ate = 0; T.aberto = null; reinicia(); cabecalho(); marcaFunil(); desenhaCorpo(); };
+    document.getElementById('gtcheia').onclick = () => telaCheiaG(!cheia());
+    tudo();
+  }
+
+  return function viewGastos(){
+    if (GS.res) { monta(); return; }
+    app.innerHTML = `<h1>Gastos da Prefeitura</h1><p class="note">Carregando os dados…</p>`;
+    json('gastos/resumo.json').then(r => {
+      GS.res = r; ({SEC, GR, LI, OR, NAT, cubo} = r); ANOSG = Object.keys(r.anos).map(Number).sort((a, b) => a - b);
+      // abre no último ano completo
+      G.ano = parcial(ultimoAno()) && ANOSG.length > 1 ? ANOSG[ANOSG.length - 2] : ultimoAno();
+      if (app.dataset.view === 'gastos') monta();
+    }).catch(() => {
+      if (app.dataset.view !== 'gastos') return;
+      app.innerHTML = `<h1>Gastos da Prefeitura</h1><p class="g-aviso">Não deu para carregar os dados dos gastos.${/^file:/.test(location.protocol) ? ' Abrindo o arquivo direto do computador, o navegador bloqueia a leitura. Sirva a pasta com <code>python -m http.server</code>.' : ' Tente recarregar a página.'}</p>`;
+    });
+  };
+})();
+// a aba Gastos só existe na legislatura atual (os dados são da Prefeitura de hoje, não da legislatura)
+if (LEG.atual === false) document.getElementById('tabGas')?.setAttribute('hidden', '');
+const VIEWS = {eleicao:[viewEleicao,'Votos de 2024','eleicao'], inicio:[viewInicio,'Início','inicio'], votacoes:[viewVotacoes,'Votações','votacoes'], busca:[viewBusca,'Todas as votações','votacoes'], afinidade:[viewAfinidade,'Afinidade de votação','afinidade'], projetos:[viewProjetos,'Projetos','projetos'], presenca:[viewPresenca,'Presença','presenca'], comissoes:[viewComissoes,'Comissões','comissoes'], vereadores:[viewVereadores,'Vereadores','vereadores'], orcamento:[viewOrcamento,'Orçamento','orcamento'], ...(LEG.atual === false ? {} : {gastos:[viewGastos,'Gastos da Prefeitura','gastos']}), emendas:[viewEmendas,'Emendas','emendas'], sobre:[viewSobre,'Sobre os dados','sobre']};
 function rota(){
   if (typeof limpaMapasE === 'function') limpaMapasE();
   const h = location.hash.replace('#','');
