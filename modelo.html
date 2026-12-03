@@ -2577,16 +2577,12 @@ function secCusto(v){
   if (!d) return '';
   const eq = equipeMes(d), pess = equipePessoas(d), ult = DESP.ate;
   const anoU = +ult.slice(0, 4);
-  const doAno = (k, a) => ((d[k] || []).find(x => x[0] === a) || [])[1] || 0;
-  const todos = Object.values(DESP.v).map(x => ((x.g || []).find(y => y[0] === anoU) || [])[1] || 0).filter(x => x > 0);
-  const meu = doAno('g', anoU);
-  const rank = meu ? todos.filter(x => x > meu).length + 1 : 0;
   const custo = (d.s || 0) + eq;
   const anos = [...new Set(['g','c','m','r','k'].flatMap(k => (d[k] || []).map(x => x[0])))].sort((a, b) => b - a);
   const cel = (arr, a, fmt) => { const x = (arr || []).find(y => y[0] === a); return x ? fmt(x) : '<span class="note">—</span>'; };
   const parcial = a => a === anoU && +ult.slice(5, 7) < 12 ? ` <span class="note">até ${mesAno(ult)}</span>` : '';
   const linhas = anos.map(a => `<tr><th scope="row">${a}${parcial(a)}</th>
-      <td>${cel(d.g, a, x => brl(x[1]))}</td>
+      <td>${cel(d.g, a, x => brl(x[1]) + (x[2] < (a === anoU ? +ult.slice(5, 7) : 12) ? ` <span class="note">${x[2]} ${x[2] === 1 ? 'mês' : 'meses'}</span>` : ''))}</td>
       <td>${cel(d.c, a, x => brl(x[1]) + ` <span class="note">${num(x[2])} L</span>`)}</td>
       <td>${cel(d.m, a, x => x[1] > 0 ? brl(x[1]) : num(x[2]) + ' itens')}</td>
       <td>${cel(d.r, a, x => num(x[1]))}</td>
@@ -2594,10 +2590,10 @@ function secCusto(v){
   return `<section class="section" aria-labelledby="h-custo"><h2 id="h-custo">Quanto custa este mandato</h2>
   <div class="stats">
     ${d.s ? `<div class="stat stat-total"><h3>Salário bruto</h3><div class="big">${brl(d.s)}</div><div class="note">por mês. Folha de ${mesAno(DESP.folha)}</div></div>` : ''}
-    ${pess ? `<div class="stat"><h3>Equipe do gabinete</h3><div class="big">${brl(eq)}</div><div class="note">por mês, ${num(pess)} ${pess === 1 ? 'pessoa' : 'pessoas'} (${mesAno(ult)})${rank ? `. ${rank}º maior gasto com equipe em ${anoU}, entre ${todos.length} vereadores` : ''}</div></div>` : ''}
+    ${pess ? `<div class="stat"><h3>Equipe do gabinete</h3><div class="big">${brl(eq)}</div><div class="note">por mês, ${num(pess)} ${pess === 1 ? 'pessoa' : 'pessoas'} (${mesAno(ult)})</div></div>` : ''}
     ${d.s && pess ? `<div class="stat"><h3>Salário + equipe</h3><div class="big">${brl(custo)}</div><div class="note">por mês, o que a Câmara paga só com este mandato</div></div>` : ''}
   </div>
-  ${d.gc && d.gc.length ? `<h3 style="margin:1.2rem 0 .4rem">Quem trabalha no gabinete (${mesAno(ult)})</h3>
+  ${d.gc && d.gc.length ? `<h3 style="margin:1.2rem 0 .4rem">Cargos do gabinete (${mesAno(ult)})</h3>
   <div class="tablewrap"><table class="t"><thead><tr><th scope="col">Cargo</th><th scope="col">Pessoas</th><th scope="col">Custo por mês</th></tr></thead><tbody>${d.gc.map(c => `<tr><td>${esc(c[0])}</td><td>${num(c[1])}</td><td>${brl(c[2])}</td></tr>`).join('')}</tbody></table></div>` : ''}
   ${anos.length ? `<h3 style="margin:1.2rem 0 .4rem">Ano a ano</h3>
   <div class="tablewrap"><table class="t"><thead><tr><th scope="col">Ano</th><th scope="col">Equipe do gabinete</th><th scope="col">Combustível</th><th scope="col">Material de escritório</th><th scope="col">Cópias e impressões</th><th scope="col">Cartas postadas</th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}

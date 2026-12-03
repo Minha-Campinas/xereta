@@ -343,6 +343,14 @@ ENDPOINTS_DESP = {
 }
 
 
+def cargo_bonito(s):
+    """'ASSESSOR DE POLITICAS PUBLICAS' -> 'Assessor de Políticas Públicas' (o Portal manda sem acento)."""
+    t = ' '.join(p if p in ('de', 'da', 'do') else p.capitalize() for p in (s or '').lower().split())
+    for a, b in (('Politicas', 'Políticas'), ('Publicas', 'Públicas'), ('Politico', 'Político')):
+        t = t.replace(a, b)
+    return t
+
+
 def coletar_despesas():
     """Baixa gabinete, combustível, material, cópias, correspondência e a folha dos vereadores.
     Devolve só o que a página usa, já somado por vereador (idSAPL) e por ano."""
@@ -372,7 +380,7 @@ def coletar_despesas():
             out[i]['g'][ym[:4]] += float(r['total_mes'])
             meses_g[(i, ym[:4])].add(ym)
             if ym == ult:
-                cargos_ult[i].append([r['cargo']['nome'].title(), r['vagas_ocupadas'], round(float(r['total_mes']), 2)])
+                cargos_ult[i].append([cargo_bonito(r['cargo']['nome']), r['vagas_ocupadas'], round(float(r['total_mes']), 2)])
         for r in d['comb']:
             if vid(r) and r['ano'] >= DESP_DESDE:
                 out[vid(r)]['c'][str(r['ano'])] += float(r['custo_total'] or 0)
